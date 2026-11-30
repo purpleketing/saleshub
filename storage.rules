@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// PDFs and client logos are uploaded by the server with the Admin SDK and shared
+// through signed URLs only. No public or client-side access (spec section 13).
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

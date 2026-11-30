@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+!.env.example
+
+# QA: keep the scripts, not the generated screenshots (hundreds of MB, and they show client and lead data)
+/qa/*
+!/qa/*.js
+!/qa/*.ts

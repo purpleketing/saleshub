@@ -1,26 +1,1043 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------
+   PURPLE brand tokens (Brand.md 2026-05-08)
+   ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --purple: #5d0097;
+  --purple-deep: #38005b;
+  --purple-t1: #d7bfe5;
+  --purple-t2: #ae80cb;
+  --purple-t3: #8640b1;
+  --magenta: #c0189c;
+  --indigo: #3a1fa0;
+  --paper: #ffffff;
+  --ink: #14051c;
+  --ink-deep: #120320;
+  --mist: #f6f2f9;
+  --gradient-panel: linear-gradient(135deg, #c0189c 0%, #5d0097 55%, #3a1fa0 100%);
+
+  /* Pitch surfaces: white and a soft off-white, nothing dark */
+  --soft: #faf8fc;
+  --line: rgba(20, 5, 28, 0.08);
+  --line-strong: rgba(20, 5, 28, 0.14);
+  --ink-soft: rgba(20, 5, 28, 0.62);
+  --shadow: 0 22px 50px -34px rgba(20, 5, 28, 0.22);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-purple: var(--purple);
+  --color-purple-deep: var(--purple-deep);
+  --color-purple-t1: var(--purple-t1);
+  --color-purple-t2: var(--purple-t2);
+  --color-purple-t3: var(--purple-t3);
+  --color-magenta: var(--magenta);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-mist: var(--mist);
+  --font-sans: var(--font-poppins), Inter, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-poppins), Inter, system-ui, sans-serif;
+}
+
+/* ==================================================================
+   PITCH
+   One page, not slides. A fixed nav on the left picks the part of the
+   story to show, the stage on the right scrolls section by section.
+   Light, quiet surfaces: white and one off-white, purple only as the
+   accent. Everything is fluid, so the same page fills a laptop, a TV
+   on a call and a phone.
+   ================================================================== */
+.pitch {
+  display: grid;
+  grid-template-columns: clamp(230px, 17vw, 310px) 1fr;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-poppins), Inter, system-ui, sans-serif;
+}
+.pitch * {
+  box-sizing: border-box;
+}
+.pitch h1,
+.pitch h2,
+.pitch h3,
+.pitch h4 {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.03;
+}
+.pitch p {
+  margin: 0;
+}
+.pitch ul,
+.pitch ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- left nav ---------- */
+.nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.2vh, 18px);
+  padding: clamp(14px, 1.8vh, 26px) clamp(12px, 1vw, 20px);
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  overflow: hidden;
+}
+.nav__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+}
+.nav__client {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.nav__client strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  scrollbar-width: thin;
+}
+.nav__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: clamp(5px, 0.6vh, 8px) 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: clamp(11.5px, 0.8vw, 13.5px);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease;
+}
+.nav__item:hover {
+  background: rgba(93, 0, 151, 0.05);
+  color: var(--ink);
+}
+.nav__item--child {
+  padding-left: 30px;
+  font-weight: 500;
+  font-size: clamp(10.5px, 0.72vw, 12.5px);
+}
+.nav__item--active {
+  background: rgba(93, 0, 151, 0.08);
+  color: var(--purple);
+}
+.nav__item--active::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--purple);
+}
+.nav__num {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  opacity: 0.5;
+  min-width: 16px;
+}
+.nav__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.nav__btn {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+.nav__btn:hover {
+  background: var(--soft);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.nav__btn--on {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: var(--paper);
+}
+
+/* ---------- stage ---------- */
+.stage {
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  background: var(--paper);
+}
+.stage__progress {
+  position: sticky;
+  top: 0;
+  left: 0;
+  height: 2px;
+  z-index: 6;
+  background: var(--purple);
+  transition: width 140ms linear;
+}
+
+.sec {
+  position: relative;
+  min-height: 100dvh;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(24px, 3vh, 48px);
+  padding: clamp(52px, 7vh, 104px) clamp(28px, 4.4vw, 104px);
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.sec--paper {
+  background: var(--paper);
+}
+.sec--soft {
+  background: var(--soft);
+}
+/* One quiet wash, top right. No aggressive gradients anywhere. */
+.sec::before {
+  content: "";
+  position: absolute;
+  right: -12vw;
+  top: -16vh;
+  width: 42vw;
+  height: 42vw;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(93, 0, 151, 0.05), transparent 72%);
+  pointer-events: none;
+}
+.sec > * {
+  position: relative;
+  z-index: 1;
+}
+.sec__head {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.2vh, 18px);
+  max-width: 1100px;
+}
+.sec__body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 2.6vh, 44px);
+}
+/* Title on the left, content on the right, both centred against each other. */
+.sec__aside {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 3.4vw, 80px);
+  align-items: center;
+}
+.sec--split .sec__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 3vw, 72px);
+  align-items: center;
+}
+
+/* ---------- fluid type ---------- */
+.t-hero {
+  font-size: clamp(42px, 5.6vw, 108px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--purple);
+}
+.t-title {
+  font-size: clamp(32px, 3.8vw, 68px);
+  letter-spacing: -0.03em;
+  color: var(--purple);
+}
+.t-sub {
+  font-size: clamp(22px, 1.9vw, 34px);
+}
+.t-item {
+  font-size: clamp(16px, 1.25vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.t-lede {
+  font-size: clamp(17px, 1.35vw, 27px);
+  font-weight: 500;
+  line-height: 1.45;
+}
+.t-body {
+  font-size: clamp(14px, 1.02vw, 19px);
+  font-weight: 400;
+  line-height: 1.66;
+}
+.t-micro {
+  font-size: clamp(10px, 0.72vw, 13px);
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.muted {
+  color: var(--ink-soft);
+}
+.accent {
+  color: var(--purple);
+}
+.measure {
+  max-width: 62ch;
+}
+.rule {
+  height: 3px;
+  width: clamp(52px, 4.6vw, 88px);
+  border-radius: 999px;
+  background: var(--purple);
+  opacity: 0.9;
+}
+
+/* ---------- chips and cards ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(7px, 0.7vh, 11px) clamp(14px, 1.2vw, 22px);
+  border-radius: 999px;
+  font-size: clamp(10px, 0.72vw, 13px);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  width: fit-content;
+  white-space: nowrap;
+}
+.chip--outline {
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-soft);
+}
+.chip--tint {
+  background: rgba(93, 0, 151, 0.07);
+  color: var(--purple);
+}
+.chip--solid {
+  background: var(--purple);
+  color: var(--paper);
+}
+.card {
+  border-radius: clamp(16px, 1.4vw, 26px);
+  padding: clamp(20px, 1.9vw, 36px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.sec--paper .card {
+  background: var(--soft);
+  box-shadow: none;
+}
+.frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(16px, 1.6vw, 30px);
+  background: var(--soft);
+}
+.frame > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- photo collage: two frames, one over the other ---------- */
+.collage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 5.4;
+  max-height: 72vh;
+}
+.collage__a {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 76%;
+  aspect-ratio: 4 / 3;
+}
+.collage__b {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 66%;
+  aspect-ratio: 4 / 3;
+  border: clamp(6px, 0.6vw, 10px) solid var(--paper);
+  box-shadow: 0 30px 60px -34px rgba(20, 5, 28, 0.35);
+}
+
+/* ---------- single figures from the deck ---------- */
+.figure {
+  width: 100%;
+}
+.figure--wide {
+  aspect-ratio: 16 / 9;
+  max-height: 58vh;
+}
+.figure--square {
+  aspect-ratio: 1;
+  max-width: min(100%, 52vh);
+}
+.figure--portrait {
+  aspect-ratio: 4 / 5;
+  max-height: 66vh;
+  max-width: min(100%, calc(66vh * 0.8));
+}
+/* A logo or graphic shown whole, with air around it, never cropped. */
+.figure--contain {
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.figure--contain > img {
+  object-fit: contain;
+  padding: clamp(28px, 3.4vw, 64px);
+}
+
+/* ---------- block layouts ---------- */
+.grid-auto {
+  display: grid;
+  gap: clamp(14px, 1.4vw, 26px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+.grid-3 {
+  display: grid;
+  gap: clamp(16px, 1.6vw, 30px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+.paras {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1vh, 18px);
+}
+.paras p {
+  text-align: justify;
+  hyphens: auto;
+}
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1vh, 16px);
+}
+.checks li {
+  display: grid;
+  grid-template-columns: clamp(24px, 2vw, 32px) 1fr;
+  gap: clamp(12px, 1vw, 18px);
+  align-items: start;
+  font-size: clamp(14px, 1.08vw, 21px);
+  line-height: 1.5;
+}
+.tick {
+  display: grid;
+  place-items: center;
+  width: clamp(24px, 2vw, 32px);
+  height: clamp(24px, 2vw, 32px);
+  border-radius: 50%;
+  background: rgba(93, 0, 151, 0.08);
+  color: var(--purple);
+  font-size: clamp(11px, 0.8vw, 15px);
+  font-weight: 800;
+}
+.numbered {
+  display: grid;
+  gap: clamp(12px, 1.2vw, 20px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+.numbered .n {
+  display: grid;
+  place-items: center;
+  width: clamp(34px, 2.6vw, 46px);
+  height: clamp(34px, 2.6vw, 46px);
+  border-radius: clamp(10px, 0.9vw, 14px);
+  background: rgba(93, 0, 151, 0.08);
+  color: var(--purple);
+  font-size: clamp(14px, 1vw, 20px);
+  font-weight: 800;
+  margin-bottom: clamp(10px, 1vh, 16px);
+}
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 1.8vh, 28px);
+}
+.points li {
+  display: grid;
+  grid-template-columns: clamp(9px, 0.7vw, 12px) 1fr;
+  gap: clamp(12px, 1vw, 20px);
+  align-items: start;
+}
+.points .dot {
+  width: clamp(9px, 0.7vw, 12px);
+  height: clamp(9px, 0.7vw, 12px);
+  border-radius: 999px;
+  background: var(--purple);
+  margin-top: 0.6em;
+}
+
+/* ---------- stats ---------- */
+.stats {
+  display: grid;
+  gap: clamp(12px, 1.2vw, 22px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+}
+.stat {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(8px, 1vh, 14px);
+  min-height: clamp(130px, 16vh, 190px);
+  text-align: center;
+  padding: clamp(18px, 1.6vw, 28px) clamp(12px, 1vw, 18px);
+}
+.stat__value {
+  font-size: clamp(42px, 4.6vw, 82px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--purple);
+  white-space: nowrap;
+}
+.stat__value--long {
+  font-size: clamp(24px, 2.3vw, 42px);
+}
+.stat__label {
+  font-size: clamp(11px, 0.8vw, 15px);
+  color: var(--ink-soft);
+  line-height: 1.4;
+  max-width: 18ch;
+}
+
+/* ---------- prices ---------- */
+.price-cards {
+  display: grid;
+  gap: clamp(14px, 1.4vw, 26px);
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+}
+/* The card hugs its numbers instead of stretching across the column, and the
+   numbers are the biggest type on the page, so it carries more air than a
+   normal card. */
+.price-cards .card {
+  width: fit-content;
+  max-width: 100%;
+  padding: clamp(24px, 2.2vw, 40px) clamp(28px, 2.6vw, 48px);
+}
+.price-cards .card > div:first-child {
+  gap: clamp(24px, 2.6vw, 52px);
+}
+.price-row {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: clamp(18px, 1.8vw, 34px);
+  row-gap: clamp(16px, 1.8vh, 26px);
+  margin-top: clamp(14px, 1.6vh, 26px);
+}
+.price-row > * + * {
+  padding-left: clamp(20px, 2vw, 40px);
+  border-left: 1px solid var(--line-strong);
+}
+.price-item .label {
+  display: block;
+  font-size: clamp(10px, 0.7vw, 13px);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: clamp(6px, 0.8vh, 12px);
+}
+.price {
+  display: flex;
+  align-items: flex-start;
+  gap: 3px;
+  color: var(--purple);
+}
+.price .cur {
+  font-size: clamp(15px, 1.2vw, 26px);
+  font-weight: 800;
+  opacity: 0.7;
+  margin-top: 0.2em;
+}
+.price .val {
+  font-size: clamp(36px, 3.7vw, 72px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  font-variant-numeric: tabular-nums;
+}
+.price .to {
+  align-self: center;
+  margin: 0 8px;
+  font-size: clamp(12px, 0.9vw, 18px);
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+/* ---------- logo marquee ---------- */
+.marquee {
+  --chip-w: clamp(190px, 15vw, 268px);
+  position: relative;
+  overflow: hidden;
+  /* A generous fade on both ends, so a half-visible logo reads as the strip
+     continuing rather than as a logo that got cut. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.marquee + .marquee {
+  margin-top: clamp(12px, 1.4vh, 24px);
+}
+.marquee__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  gap: clamp(14px, 1.4vw, 26px);
+  animation: marquee-left 52s linear infinite;
+}
+.marquee--reverse .marquee__track {
+  animation-name: marquee-right;
+}
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.logo-chip {
+  flex: none;
+  display: grid;
+  place-items: center;
+  /* Same 13:5 ratio as the logo canvases, so contain never adds odd gaps.
+     Set as a height rather than aspect-ratio: inside a flex row the ratio
+     loses to the stretched line box. */
+  width: var(--chip-w);
+  height: calc(var(--chip-w) * 5 / 13);
+  padding: clamp(6px, 0.5vw, 10px) clamp(10px, 0.8vw, 16px);
+  border-radius: clamp(12px, 1.1vw, 20px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.sec--paper .logo-chip {
+  background: var(--soft);
+}
+.logo-chip img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---------- timeline ---------- */
+.timeline {
+  display: grid;
+  gap: clamp(12px, 1.2vw, 22px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+}
+.timeline__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1vh, 16px);
+  padding-top: clamp(14px, 1.4vh, 22px);
+  border-top: 1px solid var(--line-strong);
+}
+.timeline__step .n {
+  display: grid;
+  place-items: center;
+  width: clamp(30px, 2.3vw, 40px);
+  height: clamp(30px, 2.3vw, 40px);
+  border-radius: 999px;
+  background: rgba(93, 0, 151, 0.08);
+  color: var(--purple);
+  font-size: clamp(12px, 0.95vw, 17px);
+  font-weight: 800;
+}
+.timeline__step p {
+  font-size: clamp(13px, 0.95vw, 18px);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* ---------- presenter tools ---------- */
+.notes {
+  position: fixed;
+  left: calc(clamp(230px, 17vw, 310px) + 18px);
+  bottom: 18px;
+  z-index: 7;
+  width: min(420px, 32vw);
+  max-height: 46vh;
+  overflow-y: auto;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 26px 60px -30px rgba(20, 5, 28, 0.3);
+  color: var(--ink);
+}
+.notes__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+.notes p {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.blackout {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  transition: opacity 300ms ease;
+}
+
+/* ---------- reveal on scroll ---------- */
+.rv {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 700ms cubic-bezier(0.16, 0.84, 0.28, 1), transform 700ms cubic-bezier(0.16, 0.84, 0.28, 1);
+  transition-delay: var(--d, 0ms);
+}
+.rv.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv {
+    transition: none;
+  }
+  .marquee__track {
+    animation: none;
+  }
+  .stage {
+    scroll-behavior: auto;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------- narrow screens: the nav becomes a top bar ---------- */
+@media (max-width: 1023px) {
+  .pitch {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .nav {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+  }
+  .nav__brand,
+  .nav__client,
+  .nav__foot {
+    display: none;
+  }
+  .nav__list {
+    flex-direction: row;
+    gap: 6px;
+    overflow: visible;
+  }
+  .nav__item {
+    white-space: nowrap;
+  }
+  .nav__item--active::before {
+    display: none;
+  }
+  .notes {
+    left: 12px;
+    width: calc(100% - 24px);
+  }
+  .sec--split .sec__body,
+  .sec__aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==================================================================
+   DRAFT PITCH (/presentar/borrador)
+   Alex's notes of 2026-11-23, scoped to .pitch--draft so the live pitch
+   keeps every measure it has today: larger type that reads from across
+   a room, less empty space above and below, a nav that folds behind an
+   arrow, a full screen that fills the window, and the hiring journey.
+   ================================================================== */
+.pitch--draft {
+  --nav-w: clamp(230px, 17vw, 310px);
+  position: relative;
+  grid-template-columns: var(--nav-w) 1fr;
+  transition: grid-template-columns 320ms ease;
+}
+.pitch--draft .nav {
+  min-width: 0;
+}
+.pitch--draft .notes {
+  left: calc(var(--nav-w) + 18px);
+}
+.pitch--present {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+.nav__draft {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(93, 0, 151, 0.1);
+  color: var(--purple);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+/* The arrow on the nav's edge: folds the menu away and brings it back. */
+.nav-toggle {
+  position: absolute;
+  left: var(--nav-w);
+  top: 50%;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 68px;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 1px solid var(--line-strong);
+  border-left: 0;
+  border-radius: 0 14px 14px 0;
+  background: var(--paper);
+  color: var(--purple);
+  box-shadow: 8px 0 22px -14px rgba(20, 5, 28, 0.35);
+  cursor: pointer;
+  transition: left 320ms ease, background 180ms ease;
+}
+.nav-toggle:hover {
+  background: var(--soft);
+}
+@media (min-width: 1024px) {
+  .pitch--draft.pitch--nav-closed {
+    --nav-w: 0px;
+  }
+  .pitch--draft.pitch--nav-closed .nav {
+    padding-left: 0;
+    padding-right: 0;
+    border-right: 0;
+    visibility: hidden;
+  }
+}
+@media (max-width: 1023px) {
+  .nav-toggle {
+    display: none;
+  }
+}
+
+/* ---------- larger type, tighter margins ---------- */
+.pitch--draft .sec {
+  gap: clamp(20px, 2.6vh, 44px);
+  padding: clamp(30px, 4.2vh, 68px) clamp(34px, 4vw, 96px);
+}
+.pitch--draft .t-title {
+  font-size: clamp(38px, 4.3vw, 80px);
+}
+.pitch--draft .t-sub {
+  font-size: clamp(25px, 2.15vw, 40px);
+}
+.pitch--draft .t-item {
+  font-size: clamp(20px, 1.55vw, 30px);
+}
+.pitch--draft .t-lede {
+  font-size: clamp(22px, 1.75vw, 34px);
+  line-height: 1.38;
+}
+.pitch--draft .t-body {
+  font-size: clamp(18px, 1.32vw, 25px);
+  line-height: 1.55;
+}
+.pitch--draft .t-micro,
+.pitch--draft .chip,
+.pitch--draft .price-item .label {
+  font-size: clamp(12.5px, 0.9vw, 16px);
+}
+.pitch--draft .measure {
+  max-width: 66ch;
+}
+.pitch--draft .checks li {
+  font-size: clamp(18px, 1.32vw, 25px);
+}
+.pitch--draft .nav__item {
+  font-size: clamp(13px, 0.9vw, 15.5px);
+}
+.pitch--draft .nav__item--child {
+  font-size: clamp(12px, 0.82vw, 14px);
+}
+.pitch--draft .figure--wide {
+  max-height: 78vh;
+}
+.pitch--draft .figure--square {
+  max-width: min(100%, 64vh);
+}
+.pitch--draft .figure--portrait {
+  max-height: 78vh;
+  max-width: min(100%, calc(78vh * 0.8));
+}
+.pitch--draft .collage {
+  max-height: 80vh;
+}
+.pitch--draft .numbered .n {
+  width: clamp(40px, 3vw, 54px);
+  height: clamp(40px, 3vw, 54px);
+  font-size: clamp(17px, 1.2vw, 23px);
+}
+.pitch--draft .price .val {
+  font-size: clamp(44px, 4.4vw, 86px);
+}
+
+/* ---------- the hiring journey: phases, then numbered steps ---------- */
+.journey {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: clamp(16px, 1.6vw, 30px);
+}
+.journey__phase {
+  flex-basis: 0;
+  min-width: min(100%, 300px);
+}
+.journey__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(10px, 1vw, 18px);
+  margin-bottom: clamp(18px, 2.2vh, 34px);
+}
+.journey__head h3 {
+  color: var(--purple);
+}
+.journey__steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: clamp(16px, 2.2vh, 34px) clamp(16px, 1.6vw, 30px);
+}
+.journey__step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(12px, 1vw, 18px);
+}
+.journey__step .n {
+  display: grid;
+  place-items: center;
+  width: clamp(42px, 3.2vw, 58px);
+  height: clamp(42px, 3.2vw, 58px);
+  border-radius: 999px;
+  background: var(--purple);
+  color: var(--paper);
+  font-size: clamp(18px, 1.35vw, 26px);
+  font-weight: 800;
+}
+.journey__step p {
+  font-size: clamp(18px, 1.35vw, 26px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ---------- draft: section-specific touches ---------- */
+/* The punchline of Purple Value reads as a headline, not as a caption. */
+.pitch--draft #purple-value .t-lede {
+  font-size: clamp(27px, 2.3vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--purple);
+}
+/* The journey stacks its phases so each one gets the full width and large steps. */
+.pitch--draft .journey {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+.pitch--draft .journey__phase {
+  flex: 0 0 auto !important;
+}
+.pitch--draft .journey__steps {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+.pitch--draft .cta-question {
+  font-size: clamp(22px, 1.75vw, 34px);
+  font-weight: 500;
+}
+@media (min-width: 1024px) {
+  .pitch--draft #how-we-vet .numbered {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }

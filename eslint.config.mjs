@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // QA and asset scripts run with plain Node, outside the app.
+    "qa/**",
+    "scripts/*.js",
   ]),
 ]);
 

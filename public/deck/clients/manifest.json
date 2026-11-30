@@ -1,0 +1,163 @@
+[
+  {
+    "name": "carrier-5-hospitality",
+    "label": "Carrier 5 Hospitality",
+    "src": "/deck/clients/carrier-5-hospitality.png",
+    "width": 520,
+    "height": 200
+  },
+  {
+    "name": "mama-bettys",
+    "label": "Mama Betty's",
+    "src": "/deck/clients/mama-bettys.png",
+    "width": 520,
+    "height": 200
+  },
+  {
+    "name": "the-mexi-boys",
+    "label": "The Mexi-Boys",
+    "src": "/deck/clients/the-mexi-boys.png",
+    "width": 520,
+    "height": 200
+  },
+  {
+    "name": "sweet-treets",
+    "label": "Sweet Treets",
+    "src": "/deck/clients/sweet-treets.png",
+    "width": 520,
+    "height": 200
+  },
+  {
+    "name": "fit-empire",
+    "label": "Fit Empire",
+    "src": "/deck/clients/fit-empire.png",
+    "width": 520,
+    "height": 200
+  },
+  {
+    "name": "the-cohost-company",
+    "label": "The Cohost Company",
+    "src": "/deck/clients/the-cohost-company.png",
+    "width": 520,
+    "height": 200
+  },
+  {
+    "name": "true-north",
+    "label": "True North Property Management",
+    "src": "/deck/clients/true-north.png",
+    "width": 520,
+    "height": 200
+  },
+  {
+    "name": "stay-conmigo",
+    "label": "Stay Conmigo",
+    "src": "/deck/clients/stay-conmigo.png",
+    "width": 520,
+    "height": 200
+  },
+  {
+    "name": "noviq",
+    "label": "NOVIQ",
+    "src": "/deck/clients/noviq.png",
+    "width": 520,
+    "height": 200
+  },
+  {
+    "name": "skyrun",
+    "label": "SkyRun",
+    "src": "/deck/clients/skyrun.png",
+    "width": 520,
+    "height": 200
+  },
+  {
+    "name": "joseph-ellen",
+    "label": "Joseph Ellen",
+    "src": "/deck/clients/joseph-ellen.png",
+    "width": 520,
+    "height": 200
+  },
+  {
+    "name": "rosy-stays",
+    "label": "Rosy Stays",
+    "src": "/deck/clients/rosy-stays.png",
+    "width": 520,
+    "height": 200
+  },
+  {
+    "name": "for-the-love-of-upstate",
+    "label": "For the Love of Upstate",
+    "src": "/deck/clients/for-the-love-of-upstate.png",
+    "width": 520,
+    "height": 200
+  },
+  {
+    "name": "hostd-homes",
+    "label": "Host'd Homes",
+    "src": "/deck/clients/hostd-homes.png",
+    "width": 520,
+    "height": 200
+  },
+  {
+    "name": "boujee-lodge",
+    "label": "Boujee Lodge",
+    "src": "/deck/clients/boujee-lodge.png",
+    "width": 520,
+    "height": 200
+  },
+  {
+    "name": "clover-vacation-homes",
+    "label": "Clover Vacation Homes",
+    "src": "/deck/clients/clover-vacation-homes.png",
+    "width": 520,
+    "height": 200
+  },
+  {
+    "name": "the-wander-stay",
+    "label": "The Wander Stay",
+    "src": "/deck/clients/the-wander-stay.png",
+    "width": 520,
+    "height": 200
+  },
+  {
+    "name": "knight-reign",
+    "label": "Knight & Reign",
+    "src": "/deck/clients/knight-reign.png",
+    "width": 520,
+    "height": 200
+  },
+  {
+    "name": "stay-coastal",
+    "label": "Stay Coastal",
+    "src": "/deck/clients/stay-coastal.png",
+    "width": 520,
+    "height": 200
+  },
+  {
+    "name": "reso-hospitality",
+    "label": "Reso Hospitality",
+    "src": "/deck/clients/reso-hospitality.png",
+    "width": 520,
+    "height": 200
+  },
+  {
+    "name": "sfa-coaching",
+    "label": "SFA Coaching",
+    "src": "/deck/clients/sfa-coaching.png",
+    "width": 520,
+    "height": 200
+  },
+  {
+    "name": "turned",
+    "label": "Turned",
+    "src": "/deck/clients/turned.png",
+    "width": 520,
+    "height": 200
+  },
+  {
+    "name": "bird",
+    "label": "Holding it All",
+    "src": "/deck/clients/bird.png",
+    "width": 520,
+    "height": 200
+  }
+]
