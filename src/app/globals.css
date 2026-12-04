@@ -1667,8 +1667,8 @@ body {
     margin-top: 6px;
   }
 
-  /* Time to hire: one road of four stops with an arrow from each to the next,
-     the two phases as the cards that group them. */
+  /* Time to hire: one road of six stops in a single line, an arrow from each to
+     the next, and the two phases as the cards that group them (four and two). */
   .pitch--draft #time-to-hire .sec__body > div {
     flex: 1 1 auto;
     display: flex;
@@ -1684,12 +1684,13 @@ body {
     margin-bottom: 30px !important;
   }
   .pitch--draft #time-to-hire .journey {
-    --stop: 136px;
-    --pad: 60px;
-    --between: 76px;
-    --col: 48px;
+    --stop: 112px;
+    --pad: 40px;
+    --between: 44px;
+    --col: 36px;
     flex: 1 1 auto;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* The second card is as wide as its title needs; its two stops end up about as wide as the first card's four. */
+    grid-template-columns: minmax(0, 1fr) 648px;
     align-items: stretch;
     gap: var(--between);
   }
@@ -1713,12 +1714,14 @@ body {
     padding: 10px 22px;
   }
   .pitch--draft #time-to-hire .journey__head h3 {
-    font-size: 48px;
+    font-size: 40px;
     white-space: nowrap;
   }
   .pitch--draft #time-to-hire .journey__steps {
     flex: 1 1 auto;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     align-content: center;
     align-items: start;
     gap: 0 var(--col);
@@ -1728,18 +1731,18 @@ body {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 34px;
+    gap: 30px;
   }
   .pitch--draft #time-to-hire .journey__step .n {
     flex: none;
     width: var(--stop);
     height: var(--stop);
-    font-size: 58px;
+    font-size: 48px;
   }
-  /* Three lines of room under every stop, so the stops of both cards sit on one line. */
+  /* Four lines of room under every stop, so the stops of both cards sit on one line. */
   .pitch--draft #time-to-hire .journey__step p {
-    min-height: 3.75em;
-    font-size: 40px;
+    min-height: 5em;
+    font-size: var(--body);
     font-weight: 600;
     line-height: 1.25;
   }
@@ -1751,15 +1754,15 @@ body {
     pointer-events: none;
   }
   .pitch--draft #time-to-hire .journey__step::before {
-    left: calc(var(--stop) + 26px);
-    right: calc(-1 * var(--col) + 30px);
+    left: calc(var(--stop) + 18px);
+    right: calc(-1 * var(--col) + 22px);
     top: calc(var(--stop) / 2 - 3px);
     height: 6px;
     border-radius: 999px;
     background: var(--purple-t1);
   }
   .pitch--draft #time-to-hire .journey__step::after {
-    right: calc(-1 * var(--col) + 26px);
+    right: calc(-1 * var(--col) + 18px);
     top: calc(var(--stop) / 2 - 15px);
     width: 30px;
     height: 30px;
@@ -1770,10 +1773,10 @@ body {
   }
   /* The last stop of a phase points at the first stop of the next card. */
   .pitch--draft #time-to-hire .journey__step:last-child::before {
-    right: calc(-1 * (var(--pad) * 2 + var(--between)) + 30px);
+    right: calc(-1 * (var(--pad) * 2 + var(--between)) + 22px);
   }
   .pitch--draft #time-to-hire .journey__step:last-child::after {
-    right: calc(-1 * (var(--pad) * 2 + var(--between)) + 26px);
+    right: calc(-1 * (var(--pad) * 2 + var(--between)) + 18px);
   }
   /* The finish line: no arrow after it, and a ring around it. */
   .pitch--draft #time-to-hire .journey__phase:last-child .journey__step:last-child::before,

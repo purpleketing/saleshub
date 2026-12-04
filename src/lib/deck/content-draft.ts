@@ -25,7 +25,8 @@ import { deckContent, type DeckContent, type DeckSection } from "./content";
  * - How we vet candidates has two parts: what we verify about the person, and their work setup.
  *   Purple does NOT run background checks unless a client asks for one: never promise it
  *   here and keep the word "background" out of this section.
- * - Time to Hire is a roadmap of four steps with arrows, still grouped by its two phases.
+ * - Time to Hire is a roadmap of six steps with arrows, still grouped by its two phases:
+ *   the eight it had, without "We source & interview candidates" and "You review the batch, 48 hours".
  * - `review` marks each section that changed, so Alex sees what is waiting for her approval.
  */
 
@@ -103,13 +104,21 @@ const replacements: Record<string, DeckSection | null> = {
     mood: "soft",
     layout: undefined,
     columns: undefined,
-    review: "To approve: the roadmap in four steps",
+    review: "To approve: the roadmap in six steps",
     blocks: [
       {
         kind: "journey",
         intro: "We take you to the finish line, step by step.",
         phases: [
-          { title: "Recruiting", steps: ["Confirm your VA's tasks & schedule", "Sign the recruiting agreement"] },
+          {
+            title: "Recruiting",
+            steps: [
+              "Confirm your VA's tasks & schedule",
+              "Sign the recruiting agreement",
+              "Interviews with your company",
+              "You make the hiring decision",
+            ],
+          },
           { title: "Agreement and onboarding", steps: ["You sign the outsourcing agreement", "You onboard your VA"] },
         ],
       },
