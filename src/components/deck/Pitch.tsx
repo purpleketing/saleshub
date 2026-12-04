@@ -315,6 +315,7 @@ export function Pitch({ sections, overrides, mapSvg, logos, exitHref = "/", vari
                 <span className="nav__num">{String(numbers.get(section.id) ?? 0).padStart(2, "0")}</span>
               )}
               <span>{section.label}</span>
+              {section.review ? <span className="nav__review" title={section.review} aria-label="Waiting for approval" /> : null}
             </button>
           ))}
         </div>
@@ -369,6 +370,7 @@ export function Pitch({ sections, overrides, mapSvg, logos, exitHref = "/", vari
                       {section.title}
                     </h2>
                     <div className="rule rv" />
+                    {section.review ? <p className="review-note rv">{section.review}</p> : null}
                   </header>
                 )}
                 <div

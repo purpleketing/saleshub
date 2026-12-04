@@ -141,7 +141,7 @@ export function BlockView({ block, ctx }: { block: Block; ctx: DeckCtx }) {
       );
 
     case "journey": {
-      // Steps are numbered across the phases: 1 to 6, then 7 and 8.
+      // Steps are numbered across the phases, so the path reads as one road.
       const firstNumber = block.phases.map((_, p) => block.phases.slice(0, p).reduce((sum, ph) => sum + ph.steps.length, 0) + 1);
       return (
         <div>
@@ -168,6 +168,39 @@ export function BlockView({ block, ctx }: { block: Block; ctx: DeckCtx }) {
                     </li>
                   ))}
                 </ol>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    case "groups": {
+      return (
+        <div>
+          {block.title ? (
+            <p className="t-lede rv" style={{ marginBottom: "clamp(14px, calc(1.6 * var(--vh)), 26px)", maxWidth: "54ch" }}>
+              {block.title}
+            </p>
+          ) : null}
+          <div className="groups">
+            {block.groups.map((group, g) => (
+              <div key={group.title} className="groups__part card rv" style={d(g * 160)}>
+                <div className="groups__head">
+                  <span className="chip chip--tint">Part {g + 1}</span>
+                  <h3 className="t-sub">{group.title}</h3>
+                </div>
+                <ul className="groups__items">
+                  {group.items.map((item) => (
+                    <li key={item.title} className="groups__item">
+                      <span className="tick">✓</span>
+                      <div>
+                        <h4 className="t-item">{item.title}</h4>
+                        <p className="t-body muted">{item.detail}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>

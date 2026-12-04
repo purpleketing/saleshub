@@ -1040,10 +1040,64 @@ body {
   font-size: clamp(22px, calc(1.75 * var(--vw)), 34px);
   font-weight: 500;
 }
-@media (min-width: 1024px) {
-  .pitch--draft #how-we-vet .numbered {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+/* Both punchlines of Purple Value read the same. */
+.pitch--draft #purple-value-2 .t-lede {
+  font-size: clamp(27px, calc(2.3 * var(--vw)), 44px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--purple);
+}
+
+/* ---------- one idea in parts: a card per part, a short list in each ---------- */
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: clamp(16px, calc(1.6 * var(--vw)), 30px);
+}
+.groups__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(8px, calc(1 * var(--vh)), 14px);
+  margin-bottom: clamp(14px, calc(1.8 * var(--vh)), 28px);
+}
+.groups__head h3 {
+  color: var(--purple);
+}
+.groups__items {
+  display: grid;
+  gap: clamp(14px, calc(1.8 * var(--vh)), 26px);
+}
+.groups__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(12px, calc(1 * var(--vw)), 20px);
+}
+.groups__item .t-body {
+  margin-top: 4px;
+}
+
+/* ---------- what is waiting for approval (the draft sets it per section) ---------- */
+.review-note {
+  width: fit-content;
+  padding: 7px 16px;
+  border: 2px dashed var(--purple-t2);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--purple);
+  font-size: clamp(13px, calc(1 * var(--vw)), 19px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.nav__review {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--magenta);
 }
 
 /* ==================================================================
@@ -1069,6 +1123,8 @@ body {
     --nav-w: 320px;
     --vw: 24px;
     --vh: 11.7px;
+    /* Every explanation reads at this size on every screen (Tarek, 2026-12-04: one size, 40% larger than the 26 it had). */
+    --body: 36px;
     /* tan(atan2(a, b)) is a / b without units. Pitch.tsx also sets --k inline, for browsers without it. */
     --k: min(tan(atan2(100vw, var(--design-w))), tan(atan2(100dvh, var(--design-h))));
     --sh: calc(100dvh / var(--k));
@@ -1131,8 +1187,24 @@ body {
     gap: 22px;
   }
   .pitch--draft .paras .t-body {
-    font-size: 26px;
-    line-height: 1.58;
+    font-size: var(--body);
+    line-height: 1.5;
+  }
+  .pitch--draft .t-lede {
+    font-size: 40px;
+    line-height: 1.3;
+  }
+  /* What is waiting for approval sits on the title's line, on the frame's right edge. */
+  .pitch--draft .sec__head .review-note {
+    position: absolute;
+    top: 16px;
+    right: 0;
+    padding: 12px 26px;
+    font-size: 23px;
+  }
+  .pitch--draft .nav__review {
+    width: 11px;
+    height: 11px;
   }
 
   /* The menu: a little larger than the scale alone would leave it. */
@@ -1193,10 +1265,6 @@ body {
   }
 
   /* Outsource Smarter: one paragraph beside the mark, both large. */
-  .pitch--draft #outsource-smarter .paras .t-body {
-    font-size: 32px;
-    line-height: 1.52;
-  }
   .pitch--draft #outsource-smarter .sec__body,
   .pitch--draft #purple-value .sec__body,
   .pitch--draft #purple-value-2 .sec__body,
@@ -1209,7 +1277,7 @@ body {
   .pitch--draft #purple-value .sec__body,
   .pitch--draft #purple-value-2 .sec__body,
   .pitch--draft #what-youll-receive .sec__body {
-    grid-template-columns: 830px minmax(0, 1fr) !important;
+    grid-template-columns: 560px minmax(0, 1fr) !important;
   }
   .pitch--draft #outsource-smarter .figure--square,
   .pitch--draft #purple-value .figure--square,
@@ -1261,11 +1329,11 @@ body {
   .pitch--draft #go-with-purple .collage {
     max-height: none;
   }
-  .pitch--draft #go-with-purple .paras .t-body {
-    font-size: 30px;
+  .pitch--draft #go-with-purple .sec__body {
+    grid-template-columns: minmax(0, 1fr) 1140px !important;
   }
-  .pitch--draft #our-locations .paras .t-body {
-    font-size: 28px;
+  .pitch--draft #our-locations .sec__body {
+    grid-template-columns: minmax(0, 1fr) 940px !important;
   }
 
   /* Our Locations: the map takes the height the text needs beside it. */
@@ -1278,7 +1346,6 @@ body {
     gap: 64px;
   }
   .pitch--draft #our-clients .paras .t-body {
-    font-size: 30px;
     text-align: left;
   }
   .pitch--draft #our-clients .marquee {
@@ -1335,7 +1402,7 @@ body {
     font-size: 30px;
   }
   .pitch--draft .price-cards > p {
-    font-size: 26px;
+    font-size: var(--body);
     padding-left: 6px;
   }
   .pitch--draft #str-guest-communications .sec__body,
@@ -1343,10 +1410,14 @@ body {
   .pitch--draft #direct-hire .sec__body {
     align-items: stretch;
   }
-  .pitch--draft #str-guest-communications .paras .t-body,
-  .pitch--draft #outsourcing-virtual-assistants .paras .t-body,
-  .pitch--draft #direct-hire .paras .t-body {
-    font-size: 28px;
+  .pitch--draft #str-guest-communications .sec__body {
+    grid-template-columns: minmax(0, 1fr) 800px;
+  }
+  .pitch--draft #outsourcing-virtual-assistants .sec__body {
+    grid-template-columns: minmax(0, 1fr) 760px;
+  }
+  .pitch--draft #direct-hire .sec__body {
+    grid-template-columns: 800px minmax(0, 1fr);
   }
   .pitch--draft #str-guest-communications .sec__body > div:last-child,
   .pitch--draft #outsourcing-virtual-assistants .sec__body > div:last-child,
@@ -1410,79 +1481,55 @@ body {
     margin-top: 24px;
   }
 
-  /* Numbered cards as rows: the number on the left, the words beside it. */
-  .pitch--draft #direct-hire .numbered,
-  .pitch--draft #purple-value .numbered,
-  .pitch--draft #purple-value-2 .numbered {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
-  }
-  .pitch--draft #direct-hire .numbered .card,
-  .pitch--draft #purple-value .numbered .card,
-  .pitch--draft #purple-value-2 .numbered .card,
-  .pitch--draft #how-we-vet .numbered .card {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 32px;
-    align-content: center;
-    align-items: center;
-    padding: 34px 40px;
-  }
-  .pitch--draft #direct-hire .numbered .n,
-  .pitch--draft #purple-value .numbered .n,
-  .pitch--draft #purple-value-2 .numbered .n,
-  .pitch--draft #how-we-vet .numbered .n {
-    grid-row: 1 / span 2;
-    width: 72px;
-    height: 72px;
-    margin-bottom: 0;
-    border-radius: 20px;
-    font-size: 30px;
-  }
+  /* Numbered cards: one title size and the body size, on every screen. */
   .pitch--draft .numbered .card .t-item {
-    font-size: 32px;
-    align-self: end;
+    font-size: 40px;
   }
   .pitch--draft .numbered .card .t-body {
-    font-size: 25px;
-    line-height: 1.4;
-    align-self: start;
+    font-size: var(--body);
+    line-height: 1.35;
   }
   .pitch--draft .numbered + *,
   .pitch--draft .t-lede + .numbered {
     margin-top: 0;
   }
 
-  /* Direct Hire: the amount sits on the right of its row. */
+  /* Direct Hire: three rows, the number on the left and the amount on the right. */
   .pitch--draft #direct-hire .sec__body > div:last-child > div,
   .pitch--draft #direct-hire .numbered {
     height: 100%;
   }
   .pitch--draft #direct-hire .numbered {
+    grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: minmax(0, 1fr);
     gap: 26px;
   }
   .pitch--draft #direct-hire .numbered .card {
+    display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     column-gap: 40px;
+    align-content: center;
+    align-items: center;
     padding: 34px 56px;
   }
   .pitch--draft #direct-hire .numbered .n {
+    grid-row: 1 / span 2;
     width: 92px;
     height: 92px;
+    margin-bottom: 0;
     border-radius: 26px;
     font-size: 38px;
   }
   .pitch--draft #direct-hire .numbered .card .t-item {
     grid-column: 2;
     grid-row: 1;
-    font-size: 38px;
+    align-self: end;
     white-space: nowrap;
   }
   .pitch--draft #direct-hire .numbered .card .t-body {
     grid-column: 2;
     grid-row: 2;
-    font-size: 28px;
+    align-self: start;
     margin-top: 8px !important;
   }
   .pitch--draft #direct-hire .numbered .card > .price,
@@ -1504,7 +1551,8 @@ body {
     font-size: 46px;
   }
 
-  /* Purple Value: the photo is as wide as its column and the three rows match its height. */
+  /* Purple Value and What you'll receive: a tall photo, the line that leads,
+     and four cards two by two that fill the rest of the frame. */
   .pitch--draft .sec--split .figure--square {
     max-width: none;
   }
@@ -1514,6 +1562,11 @@ body {
   .pitch--draft #how-we-vet .t-lede {
     max-width: none !important;
     margin-bottom: 30px !important;
+  }
+  .pitch--draft #purple-value .t-lede,
+  .pitch--draft #purple-value-2 .t-lede {
+    font-size: 46px;
+    text-wrap: balance;
   }
   .pitch--draft #purple-value .sec__body > div:last-child,
   .pitch--draft #purple-value-2 .sec__body > div:last-child,
@@ -1531,91 +1584,91 @@ body {
   .pitch--draft #purple-value-2 .numbered,
   .pitch--draft #what-youll-receive .numbered {
     flex: 1 1 auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: minmax(0, 1fr);
+    gap: 24px;
   }
   .pitch--draft #purple-value .numbered .card,
-  .pitch--draft #purple-value-2 .numbered .card {
-    column-gap: 36px;
-    padding: 30px 48px;
+  .pitch--draft #purple-value-2 .numbered .card,
+  .pitch--draft #what-youll-receive .numbered .card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 22px;
+    row-gap: 18px;
+    align-content: center;
+    align-items: center;
+    padding: 30px 40px;
   }
   .pitch--draft #purple-value .numbered .n,
-  .pitch--draft #purple-value-2 .numbered .n {
-    width: 84px;
-    height: 84px;
-    border-radius: 24px;
-    font-size: 34px;
-  }
-  .pitch--draft #purple-value .numbered .card .t-item,
-  .pitch--draft #purple-value-2 .numbered .card .t-item {
-    font-size: 38px;
+  .pitch--draft #purple-value-2 .numbered .n,
+  .pitch--draft #what-youll-receive .numbered .n {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 0;
+    border-radius: 18px;
+    font-size: 28px;
   }
   .pitch--draft #purple-value .numbered .card .t-body,
-  .pitch--draft #purple-value-2 .numbered .card .t-body {
-    font-size: 27px;
-    margin-top: 8px !important;
+  .pitch--draft #purple-value-2 .numbered .card .t-body,
+  .pitch--draft #what-youll-receive .numbered .card .t-body {
+    grid-column: 1 / -1;
+    margin-top: 0 !important;
+    text-wrap: balance;
   }
 
-  /* How we vet: four checks, two by two, filling the frame. */
+  /* How we vet: the two parts side by side, three checks in each. */
   .pitch--draft #how-we-vet .sec__body > div {
     flex: 1 1 auto;
     display: flex;
     flex-direction: column;
     min-height: 0;
   }
-  .pitch--draft #how-we-vet .numbered {
+  .pitch--draft #how-we-vet .groups {
     flex: 1 1 auto;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 1fr;
     gap: 28px;
   }
-  .pitch--draft #how-we-vet .numbered .card {
-    column-gap: 44px;
-    padding: 40px 64px;
-  }
-  .pitch--draft #how-we-vet .numbered .n {
-    width: 112px;
-    height: 112px;
-    border-radius: 30px;
-    font-size: 48px;
-  }
-  .pitch--draft #how-we-vet .numbered .card .t-item {
-    font-size: 46px;
-  }
-  .pitch--draft #how-we-vet .numbered .card .t-body {
-    font-size: 30px;
-    margin-top: 10px !important;
-  }
-
-  /* What you'll receive: four cards, two by two, beside the photo. */
-  .pitch--draft #what-youll-receive .numbered {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 1fr;
-    gap: 22px;
-  }
-  .pitch--draft #what-youll-receive .numbered .card {
+  .pitch--draft #how-we-vet .groups__part {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding: 34px 44px;
+    padding: 44px 60px 26px;
   }
-  .pitch--draft #what-youll-receive .numbered .n {
-    width: 76px;
-    height: 76px;
-    border-radius: 22px;
-    font-size: 32px;
+  .pitch--draft #how-we-vet .groups__head {
+    gap: 14px;
     margin-bottom: 22px;
   }
-  .pitch--draft #what-youll-receive .numbered .card .t-item {
-    font-size: 36px;
-    align-self: auto;
+  .pitch--draft #how-we-vet .groups__head .chip {
+    font-size: 17px;
+    padding: 10px 22px;
   }
-  .pitch--draft #what-youll-receive .numbered .card .t-body {
-    font-size: 26px;
-    align-self: auto;
-    margin-top: 8px !important;
+  .pitch--draft #how-we-vet .groups__head h3 {
+    font-size: 48px;
+  }
+  .pitch--draft #how-we-vet .groups__items {
+    flex: 1 1 auto;
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 0;
+  }
+  .pitch--draft #how-we-vet .groups__item {
+    gap: 32px;
+    border-top: 1px solid var(--line-strong);
+  }
+  .pitch--draft #how-we-vet .tick {
+    width: 76px;
+    height: 76px;
+    font-size: 32px;
+  }
+  .pitch--draft #how-we-vet .groups__item .t-item {
+    font-size: 40px;
+  }
+  .pitch--draft #how-we-vet .groups__item .t-body {
+    font-size: var(--body);
+    line-height: 1.35;
+    margin-top: 6px;
   }
 
-  /* Time to hire: the two phases side by side, steps in rows that line up across both. */
+  /* Time to hire: one road of four stops with an arrow from each to the next,
+     the two phases as the cards that group them. */
   .pitch--draft #time-to-hire .sec__body > div {
     flex: 1 1 auto;
     display: flex;
@@ -1631,48 +1684,104 @@ body {
     margin-bottom: 30px !important;
   }
   .pitch--draft #time-to-hire .journey {
+    --stop: 136px;
+    --pad: 60px;
+    --between: 76px;
+    --col: 48px;
     flex: 1 1 auto;
-    grid-template-columns: minmax(0, 1fr) 640px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
-    gap: 28px;
+    gap: var(--between);
   }
   .pitch--draft #time-to-hire .journey__phase {
     display: flex;
     flex-direction: column;
-    padding: 40px 44px;
+    padding: 44px var(--pad);
   }
-  .pitch--draft #time-to-hire .journey__head h3 {
-    font-size: 36px;
-    white-space: nowrap;
+  /* The first card goes over the second, so its arrow can cross into it. */
+  .pitch--draft #time-to-hire .journey__phase:first-child {
+    z-index: 2;
   }
   .pitch--draft #time-to-hire .journey__head {
     flex-direction: column;
     align-items: flex-start;
     gap: 14px;
-    margin-bottom: 30px;
+    margin-bottom: 0;
+  }
+  .pitch--draft #time-to-hire .journey__head .chip {
+    font-size: 17px;
+    padding: 10px 22px;
+  }
+  .pitch--draft #time-to-hire .journey__head h3 {
+    font-size: 48px;
+    white-space: nowrap;
   }
   .pitch--draft #time-to-hire .journey__steps {
     flex: 1 1 auto;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-auto-rows: 1fr;
-    gap: 26px 36px;
-    align-items: center;
-  }
-  .pitch--draft #time-to-hire .journey__phase + .journey__phase .journey__steps {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: center;
+    align-items: start;
+    gap: 0 var(--col);
   }
   .pitch--draft #time-to-hire .journey__step {
-    gap: 24px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 34px;
   }
   .pitch--draft #time-to-hire .journey__step .n {
-    width: 88px;
-    height: 88px;
-    font-size: 38px;
+    flex: none;
+    width: var(--stop);
+    height: var(--stop);
+    font-size: 58px;
   }
+  /* Three lines of room under every stop, so the stops of both cards sit on one line. */
   .pitch--draft #time-to-hire .journey__step p {
-    font-size: 31px;
-    font-weight: 500;
-    line-height: 1.28;
+    min-height: 3.75em;
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  /* The arrow: a line from this stop to the next one, and its head. */
+  .pitch--draft #time-to-hire .journey__step::before,
+  .pitch--draft #time-to-hire .journey__step::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+  .pitch--draft #time-to-hire .journey__step::before {
+    left: calc(var(--stop) + 26px);
+    right: calc(-1 * var(--col) + 30px);
+    top: calc(var(--stop) / 2 - 3px);
+    height: 6px;
+    border-radius: 999px;
+    background: var(--purple-t1);
+  }
+  .pitch--draft #time-to-hire .journey__step::after {
+    right: calc(-1 * var(--col) + 26px);
+    top: calc(var(--stop) / 2 - 15px);
+    width: 30px;
+    height: 30px;
+    border-top: 6px solid var(--purple);
+    border-right: 6px solid var(--purple);
+    border-radius: 3px;
+    transform: rotate(45deg) scale(0.82);
+  }
+  /* The last stop of a phase points at the first stop of the next card. */
+  .pitch--draft #time-to-hire .journey__step:last-child::before {
+    right: calc(-1 * (var(--pad) * 2 + var(--between)) + 30px);
+  }
+  .pitch--draft #time-to-hire .journey__step:last-child::after {
+    right: calc(-1 * (var(--pad) * 2 + var(--between)) + 26px);
+  }
+  /* The finish line: no arrow after it, and a ring around it. */
+  .pitch--draft #time-to-hire .journey__phase:last-child .journey__step:last-child::before,
+  .pitch--draft #time-to-hire .journey__phase:last-child .journey__step:last-child::after {
+    content: none;
+  }
+  .pitch--draft #time-to-hire .journey__phase:last-child .journey__step:last-child .n {
+    box-shadow: 0 0 0 10px var(--purple-t1);
   }
 
   /* Contact Us: the closing words as wide as their column, the portrait as tall as the body. */

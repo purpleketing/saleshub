@@ -29,6 +29,8 @@ export type Block =
   | { kind: "timeline"; intro?: string; items: string[] }
   /** The hiring path as a journey in phases. Only the draft deck uses it so far. */
   | { kind: "journey"; intro?: string; phases: { title: string; steps: string[] }[] }
+  /** One idea in parts, side by side: a short list under each part's title. Only the draft deck uses it so far. */
+  | { kind: "groups"; title?: string; groups: { title: string; items: { title: string; detail: string }[] }[] }
   | { kind: "cta"; kicker?: string; lines?: string[]; text?: string };
 
 export interface DeckSection {
@@ -56,6 +58,11 @@ export interface DeckSection {
   /** Surface: white or the soft off-white. The deck stays light throughout. */
   mood: "paper" | "soft";
   title: string;
+  /**
+   * What is waiting for approval on this section, as one short line. Only the
+   * draft sets it: it shows beside the title and as a dot in the menu.
+   */
+  review?: string;
   /** Sales guidance for whoever is presenting. Never the content itself. */
   notes?: string;
   blocks: Block[];
