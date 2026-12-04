@@ -87,6 +87,13 @@ The draft has a fixed layout from 1024 px up (Tarek, 2026-12-04: "no me gusta qu
 
 ## Deploying
 
-Live at https://sales-hub-roan.vercel.app (also sales-hub-purple3.vercel.app) since 2026-09-21. Tarek's decision that day: the full Sales Hub comes offline and this light version is the only thing served there, so `node scripts/deploy-vercel.js` deploys to the Vercel project **sales-hub** by default. Google sign-in already works on that domain, its callback URL was registered for the full app. The script reads `VERCEL_TOKEN` from `.env`; if that token has been rotated, pass a current one in the environment for the run.
+Live at https://sales-hub-roan.vercel.app since 2026-09-21. Tarek's decision that day: the full Sales Hub comes offline and this light version is the only thing served there.
 
-The full app's source is untouched in `../purple-pitch`, and its own deploy script targets the same project: running it would put the full Sales Hub back online in place of this one. Do that only if Tarek asks.
+Since 2026-12-04 this folder is a git repository and deploying is a push: `git push origin main` to https://github.com/purpleketing/saleshub (Tarek's choice that day). Two Vercel projects of the team "Purple" are connected to that repository's `main` and both build on every push:
+
+- **sales-hub**, https://sales-hub-roan.vercel.app, the address people use. Google sign-in works there.
+- **saleshub**, https://saleshub-orcin.vercel.app. Google sign-in fails there until `https://saleshub-orcin.vercel.app/api/auth/callback/google` is added to the OAuth client in Google Cloud (project `purple-pitch-c1d61`), which only Tarek can do. `node scripts/check-oauth-redirect.js <url>` tells whether a domain is registered.
+
+Before pushing: `npm run build`, and check that nothing sensitive is staged (`.env` and the QA screenshots are gitignored; only the `.js` and `.ts` files of `qa/` go up). `scripts/deploy-vercel.js` still works as a manual upload to **sales-hub** with the `VERCEL_TOKEN` in `.env`, but it is not needed any more.
+
+The full Sales Hub (leads, emails, dashboard, user administration) lives in `../purple-pitch` on the branch `sales-hub-completo` of the same repository; `main` was that app until 2026-12-04. Never push that folder to `main` and do not run its deploy script: either one would put the full app online in place of this one. Do that only if Tarek asks.
