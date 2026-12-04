@@ -33,7 +33,7 @@ export function BlockView({ block, ctx }: { block: Block; ctx: DeckCtx }) {
       return (
         <div>
           {block.title ? (
-            <p className="t-body rv" style={{ marginBottom: "clamp(12px, 1.4vh, 22px)", fontWeight: 500 }}>
+            <p className="t-body rv" style={{ marginBottom: "clamp(12px, calc(1.4 * var(--vh)), 22px)", fontWeight: 500 }}>
               {block.title}
             </p>
           ) : null}
@@ -52,7 +52,7 @@ export function BlockView({ block, ctx }: { block: Block; ctx: DeckCtx }) {
       return (
         <div>
           {block.title ? (
-            <p className="t-lede rv" style={{ marginBottom: "clamp(14px, 1.6vh, 26px)", maxWidth: "54ch" }}>
+            <p className="t-lede rv" style={{ marginBottom: "clamp(14px, calc(1.6 * var(--vh)), 26px)", maxWidth: "54ch" }}>
               {block.title}
             </p>
           ) : null}
@@ -121,11 +121,11 @@ export function BlockView({ block, ctx }: { block: Block; ctx: DeckCtx }) {
     case "timeline":
       return (
         <div>
-          <div className="chip chip--solid rv" style={{ marginBottom: "clamp(16px, 1.8vh, 30px)" }}>
+          <div className="chip chip--solid rv" style={{ marginBottom: "clamp(16px, calc(1.8 * var(--vh)), 30px)" }}>
             Average time to hire: {ctx.overrides.timeToHire.weeks}
           </div>
           {block.intro ? (
-            <p className="t-body rv" style={{ marginBottom: "clamp(14px, 1.6vh, 24px)", maxWidth: "60ch", fontWeight: 500 }}>
+            <p className="t-body rv" style={{ marginBottom: "clamp(14px, calc(1.6 * var(--vh)), 24px)", maxWidth: "60ch", fontWeight: 500 }}>
               {block.intro}
             </p>
           ) : null}
@@ -145,11 +145,11 @@ export function BlockView({ block, ctx }: { block: Block; ctx: DeckCtx }) {
       const firstNumber = block.phases.map((_, p) => block.phases.slice(0, p).reduce((sum, ph) => sum + ph.steps.length, 0) + 1);
       return (
         <div>
-          <div className="chip chip--solid rv" style={{ marginBottom: "clamp(16px, 1.8vh, 30px)" }}>
+          <div className="chip chip--solid rv" style={{ marginBottom: "clamp(16px, calc(1.8 * var(--vh)), 30px)" }}>
             Average time to hire: {ctx.overrides.timeToHire.weeks}
           </div>
           {block.intro ? (
-            <p className="t-lede rv" style={{ marginBottom: "clamp(18px, 2.2vh, 34px)", maxWidth: "60ch" }}>
+            <p className="t-lede rv" style={{ marginBottom: "clamp(18px, calc(2.2 * var(--vh)), 34px)", maxWidth: "60ch" }}>
               {block.intro}
             </p>
           ) : null}
@@ -186,7 +186,7 @@ function MapBlock({ block, ctx }: { block: Extract<Block, { kind: "map" }>; ctx:
   const [ref, inView] = useInView<HTMLDivElement>(0.2);
   return (
     <div ref={ref}>
-      <div style={{ height: "min(56vh, 560px)", minHeight: 260 }}>
+      <div style={{ height: "min(calc(56 * var(--vh)), 560px)", minHeight: 260 }}>
         <LatamMap svg={ctx.mapSvg} countries={block.countries} live={inView} />
       </div>
     </div>
@@ -341,7 +341,7 @@ function CtaBlock({ block, ctx }: { block: Extract<Block, { kind: "cta" }>; ctx:
   const rep = ctx.overrides.rep;
   const site = rep.calendarUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
   return (
-    <div className="card rv" style={{ display: "grid", gap: "clamp(12px, 1.4vh, 22px)", maxWidth: 760 }}>
+    <div className="card rv" style={{ display: "grid", gap: "clamp(12px, calc(1.4 * var(--vh)), 22px)", maxWidth: 760 }}>
       {block.kicker ? <span className="chip chip--solid">{block.kicker}</span> : null}
       {block.lines?.map((line) => (
         <p key={line} className="t-sub" style={{ fontWeight: 800, letterSpacing: "-0.02em" }}>

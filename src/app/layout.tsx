@@ -14,7 +14,7 @@ const poppins = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Purple Pitch",
+  title: "Purple Sales Presentation",
   description: "Sales presentations for Purple Hiring Solutions",
 };
 

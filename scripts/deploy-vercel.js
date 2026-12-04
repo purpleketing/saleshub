@@ -11,6 +11,9 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
+// Tarek's decision, 2026-09-21: the full Sales Hub comes offline and this light version is the
+// only thing served at sales-hub-roan.vercel.app, so "sales-hub" is this app's own project now.
+// The full app's source stays in ../purple-pitch; deploying from there would put it back.
 const PROJECT = process.env.VERCEL_PROJECT || 'sales-hub';
 const TOKEN = process.env.VERCEL_TOKEN;
 if (!TOKEN) throw new Error('VERCEL_TOKEN is missing in .env');

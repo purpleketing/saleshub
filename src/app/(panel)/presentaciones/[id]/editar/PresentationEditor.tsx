@@ -67,7 +67,8 @@ export function PresentationEditor({ presentationId, initial, optionalSections, 
   const monthly = strMonthly(o);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[400px_minmax(0,1fr)]">
+    // minmax(0, 1fr) below lg too: an auto column would grow to the preview's 1440 px and push the page sideways on a phone
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[400px_minmax(0,1fr)]">
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between rounded-xl bg-paper px-4 py-2.5 text-sm ring-1 ring-purple-t1">
           <span className="font-medium text-ink/70">Changes save on their own</span>

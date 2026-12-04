@@ -6,50 +6,39 @@ import { defaultOverrides, type Overrides } from "@/lib/deck/types";
 import { getDb } from "@/lib/firebase/server";
 
 /**
- * Clients and their presentations. Every client owns at least one
- * presentation, created with the client, so the seller always has something
- * to open. Nothing is hard-deleted: archiving sets `archivedAt`.
+ * Clients and their presentation. Every client owns one presentation, created
+ * with the client, so there is always something to open. Nothing is
+ * hard-deleted: archiving sets `archivedAt`.
+ *
+ * This light version shares its Firestore collections with the full Sales Hub
+ * (`../purple-pitch`). It shows fewer fields, so it must never write the ones
+ * it does not show: see `updateClientBasics`.
  */
 
-export const CLIENT_STATUSES: ClientStatus[] = ["prospect", "active", "lost", "paused"];
+const CLIENT_STATUSES: ClientStatus[] = ["prospect", "active", "lost", "paused"];
 
 export interface Client {
   id: string;
   name: string;
   companyName: string | null;
-  industry: string | null;
-  website: string | null;
   email: string | null;
-  phone: string | null;
-  country: string | null;
-  timezone: string | null;
   status: ClientStatus;
-  leadId: string | null;
   ownerId: string;
   archivedAt: Date | null;
   createdAt: Date | null;
   updatedAt: Date | null;
 }
 
+/** The three fields the light form asks for. */
 export interface ClientInput {
   name: string;
   companyName: string | null;
-  industry: string | null;
-  website: string | null;
   email: string | null;
-  phone: string | null;
-  country: string | null;
-  timezone: string | null;
-  status: ClientStatus;
 }
 
-export interface ClientNote {
-  id: string;
-  authorId: string;
-  authorName: string;
-  body: string;
-  pinned: boolean;
-  createdAt: Date | null;
+/** A client plus the id of the presentation to open, for the list. */
+export interface ClientRow extends Client {
+  presentationId: string | null;
 }
 
 export interface Presentation {
@@ -74,14 +63,8 @@ function clientFrom(snap: DocumentSnapshot): Client {
     id: snap.id,
     name: String(d.name ?? ""),
     companyName: str(d.companyName),
-    industry: str(d.industry),
-    website: str(d.website),
     email: str(d.email),
-    phone: str(d.phone),
-    country: str(d.country),
-    timezone: str(d.timezone),
     status: CLIENT_STATUSES.includes(d.status) ? (d.status as ClientStatus) : "prospect",
-    leadId: str(d.leadId),
     ownerId: String(d.ownerId ?? ""),
     archivedAt: toDate(d.archivedAt),
     createdAt: toDate(d.createdAt),
@@ -106,18 +89,33 @@ function presentationFrom(snap: DocumentSnapshot): Presentation {
   };
 }
 
-/** Active clients, newest change first. Search is done in memory: the list is small. */
-export async function listClients(opts: { q?: string; status?: ClientStatus | null; limit?: number } = {}): Promise<Client[]> {
-  const snap = await getDb().collection(COLLECTIONS.clients).orderBy("updatedAt", "desc").limit(400).get();
+/**
+ * Active clients, newest change first, each with its presentation. Search is
+ * done in memory and the presentations come in one read: both lists are small.
+ */
+export async function listClients(opts: { q?: string } = {}): Promise<ClientRow[]> {
+  const db = getDb();
+  const [clientSnap, presentationSnap] = await Promise.all([
+    db.collection(COLLECTIONS.clients).orderBy("updatedAt", "desc").limit(400).get(),
+    db.collection(COLLECTIONS.presentations).select("clientId", "archivedAt", "updatedAt").limit(1000).get(),
+  ]);
+
+  // newest live presentation per client
+  const byClient = new Map<string, { id: string; at: number }>();
+  for (const p of presentationSnap.docs) {
+    if (toDate(p.get("archivedAt")) !== null) continue;
+    const clientId = String(p.get("clientId") ?? "");
+    const at = toDate(p.get("updatedAt"))?.getTime() ?? 0;
+    const current = byClient.get(clientId);
+    if (!current || at > current.at) byClient.set(clientId, { id: p.id, at });
+  }
+
   const q = opts.q?.trim().toLowerCase() ?? "";
-  const rows = snap.docs
+  return clientSnap.docs
     .map(clientFrom)
     .filter((c) => c.archivedAt === null)
-    .filter((c) => (opts.status ? c.status === opts.status : true))
-    .filter((c) =>
-      q ? [c.name, c.companyName, c.email, c.industry, c.country].some((v) => v?.toLowerCase().includes(q)) : true,
-    );
-  return opts.limit ? rows.slice(0, opts.limit) : rows;
+    .filter((c) => (q ? [c.name, c.companyName, c.email].some((v) => v?.toLowerCase().includes(q)) : true))
+    .map((c) => ({ ...c, presentationId: byClient.get(c.id)?.id ?? null }));
 }
 
 export async function getClient(id: string): Promise<Client | null> {
@@ -127,18 +125,31 @@ export async function getClient(id: string): Promise<Client | null> {
   return client.archivedAt ? null : client;
 }
 
-/** Creates the client and its first presentation together. `leadId` links back to the lead it came from. */
-export async function createClient(
-  input: ClientInput,
-  ownerId: string,
-  leadId: string | null = null,
-): Promise<{ clientId: string; presentationId: string }> {
+/**
+ * Creates the client and its presentation together. The document carries every
+ * field the full Sales Hub expects, empty, so both apps read it the same way.
+ */
+export async function createClient(input: ClientInput, ownerId: string): Promise<{ clientId: string; presentationId: string }> {
   const db = getDb();
   const clientRef = db.collection(COLLECTIONS.clients).doc();
   const presentationRef = db.collection(COLLECTIONS.presentations).doc();
   const now = FieldValue.serverTimestamp();
   const batch = db.batch();
-  batch.create(clientRef, { ...input, logoUrl: null, leadId, ownerId, archivedAt: null, createdAt: now, updatedAt: now });
+  batch.create(clientRef, {
+    ...input,
+    industry: null,
+    website: null,
+    phone: null,
+    country: null,
+    timezone: null,
+    status: "prospect",
+    logoUrl: null,
+    leadId: null,
+    ownerId,
+    archivedAt: null,
+    createdAt: now,
+    updatedAt: now,
+  });
   batch.create(presentationRef, {
     clientId: clientRef.id,
     title: `${input.name} pitch`,
@@ -155,11 +166,34 @@ export async function createClient(
   return { clientId: clientRef.id, presentationId: presentationRef.id };
 }
 
-export async function updateClient(id: string, input: ClientInput): Promise<void> {
-  await getDb()
-    .collection(COLLECTIONS.clients)
-    .doc(id)
-    .update({ ...input, updatedAt: FieldValue.serverTimestamp() });
+/**
+ * Saves only the three fields this version shows. Industry, phone, status and
+ * the rest may have been filled in the full Sales Hub and are left untouched.
+ *
+ * A rename also follows through to the presentation, but only where it still
+ * carried the old name: a name someone typed by hand in the editor stays.
+ */
+export async function updateClientBasics(id: string, input: ClientInput): Promise<void> {
+  const db = getDb();
+  const clientRef = db.collection(COLLECTIONS.clients).doc(id);
+  const [clientSnap, presentationSnap] = await Promise.all([
+    clientRef.get(),
+    db.collection(COLLECTIONS.presentations).where("clientId", "==", id).get(),
+  ]);
+  const oldName = String(clientSnap.get("name") ?? "");
+  const now = FieldValue.serverTimestamp();
+  const batch = db.batch();
+  batch.update(clientRef, { name: input.name, companyName: input.companyName, email: input.email, updatedAt: now });
+
+  if (oldName && oldName !== input.name) {
+    for (const p of presentationSnap.docs) {
+      const changes: Record<string, unknown> = {};
+      if (p.get("overrides.client.displayName") === oldName) changes["overrides.client.displayName"] = input.name;
+      if (p.get("title") === `${oldName} pitch`) changes.title = `${input.name} pitch`;
+      if (Object.keys(changes).length) batch.update(p.ref, { ...changes, updatedAt: now });
+    }
+  }
+  await batch.commit();
 }
 
 export async function archiveClient(id: string): Promise<void> {
@@ -169,46 +203,7 @@ export async function archiveClient(id: string): Promise<void> {
     .update({ archivedAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp() });
 }
 
-export async function listNotes(clientId: string): Promise<ClientNote[]> {
-  const db = getDb();
-  const snap = await db
-    .collection(COLLECTIONS.clients)
-    .doc(clientId)
-    .collection(COLLECTIONS.clientNotes)
-    .orderBy("createdAt", "desc")
-    .limit(100)
-    .get();
-  const authorIds = [...new Set(snap.docs.map((n) => String(n.get("authorId") ?? "")))].filter(Boolean);
-  const authors = new Map<string, string>();
-  await Promise.all(
-    authorIds.map(async (id) => {
-      const u = await db.collection(COLLECTIONS.users).doc(id).get();
-      const name = u.get("name");
-      authors.set(id, typeof name === "string" && name ? name : String(u.get("email") ?? "Purple"));
-    }),
-  );
-  const notes = snap.docs.map((n) => ({
-    id: n.id,
-    authorId: String(n.get("authorId") ?? ""),
-    authorName: authors.get(String(n.get("authorId") ?? "")) ?? "Purple",
-    body: String(n.get("body") ?? ""),
-    pinned: n.get("pinned") === true,
-    createdAt: toDate(n.get("createdAt")),
-  }));
-  // pinned first, then newest
-  return notes.sort((a, b) => Number(b.pinned) - Number(a.pinned));
-}
-
-export async function addNote(clientId: string, authorId: string, body: string): Promise<void> {
-  const db = getDb();
-  const now = FieldValue.serverTimestamp();
-  const clientRef = db.collection(COLLECTIONS.clients).doc(clientId);
-  const batch = db.batch();
-  batch.create(clientRef.collection(COLLECTIONS.clientNotes).doc(), { authorId, body, pinned: false, createdAt: now, updatedAt: now });
-  batch.update(clientRef, { updatedAt: now });
-  await batch.commit();
-}
-
+/** The client's live presentations, newest change first. In practice there is one. */
 export async function listPresentations(clientId: string): Promise<Presentation[]> {
   const snap = await getDb().collection(COLLECTIONS.presentations).where("clientId", "==", clientId).get();
   return snap.docs
@@ -236,7 +231,7 @@ export async function savePresentationOverrides(id: string, overrides: Overrides
   await batch.commit();
 }
 
-/** Records that the deck was opened in presentation mode. */
+/** Records that the presentation was opened in presentation mode. */
 export async function markPresented(id: string): Promise<void> {
   await getDb()
     .collection(COLLECTIONS.presentations)

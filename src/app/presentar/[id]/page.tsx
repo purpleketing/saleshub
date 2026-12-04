@@ -20,7 +20,7 @@ export default async function PresentClient({
   params: Promise<{ id: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  await requireUser();
+  const user = await requireUser();
   const [{ id }, sp] = await Promise.all([params, searchParams]);
   const presentation = await getPresentation(id);
   if (!presentation) notFound();
@@ -40,7 +40,7 @@ export default async function PresentClient({
       overrides={overrides}
       mapSvg={assets.mapSvg}
       logos={assets.logos}
-      exitHref={client ? `/clientes/${client.id}` : "/clientes"}
+      exitHref={user.role === "viewer" ? "/clientes" : `/presentaciones/${presentation.id}/editar`}
     />
   );
 }

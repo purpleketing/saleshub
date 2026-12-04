@@ -218,13 +218,13 @@ export function LatamMap({ svg, countries, live = false }: Props) {
         .latam-map__leaders { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
         .latam-map__leaders line { stroke: #5d0097; stroke-opacity: 0.45; stroke-width: 1.5; stroke-dasharray: 2 5; stroke-linecap: round; }
 
-        .latam-map .map-pin { position: absolute; width: clamp(10px, 0.8vw, 14px); height: clamp(10px, 0.8vw, 14px); border-radius: 50%; background: #c0189c; transform: translate(-50%, -50%); pointer-events: none; }
+        .latam-map .map-pin { position: absolute; width: clamp(10px, calc(0.8 * var(--vw)), 14px); height: clamp(10px, calc(0.8 * var(--vw)), 14px); border-radius: 50%; background: #c0189c; transform: translate(-50%, -50%); pointer-events: none; }
         .latam-map .map-pin::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid rgba(192, 24, 156, 0.55); animation: latam-pulse 2.4s ease-out infinite; animation-delay: calc(var(--i, 0) * 260ms); }
 
         .latam-map .map-label { position: absolute; width: ${GUTTER - 2}%; transform: translateY(-50%); pointer-events: none; }
         .latam-map .map-label--left { left: 0; text-align: right; }
         .latam-map .map-label--right { right: 0; text-align: left; }
-        .latam-map .name { display: inline-block; font-weight: 800; font-size: clamp(10px, 0.78vw, 15px); letter-spacing: 0.07em; text-transform: uppercase; color: #5d0097; background: #ffffff; border: 1px solid rgba(20, 5, 28, 0.1); padding: clamp(4px, 0.45vh, 7px) clamp(9px, 0.9vw, 15px); border-radius: 999px; max-width: 100%; line-height: 1.25; }
+        .latam-map .name { display: inline-block; font-weight: 800; font-size: clamp(10px, calc(0.78 * var(--vw)), 15px); letter-spacing: 0.07em; text-transform: uppercase; color: #5d0097; background: #ffffff; border: 1px solid rgba(20, 5, 28, 0.1); padding: clamp(4px, calc(0.45 * var(--vh)), 7px) clamp(9px, calc(0.9 * var(--vw)), 15px); border-radius: 999px; max-width: 100%; line-height: 1.25; }
 
         @keyframes latam-pulse { from { transform: scale(0.6); opacity: 0.9; } to { transform: scale(2.4); opacity: 0; } }
         @keyframes latam-in { from { opacity: 0; } to { opacity: 1; } }

@@ -22,6 +22,9 @@ interface Props {
   variant?: "draft";
 }
 
+/** The draft's fixed canvas, in design px: a 320 menu beside a 2080 x 1170 stage. */
+const FIXED = { menu: 320, stageW: 2080, stageH: 1170 };
+
 type FsDoc = Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => void };
 type FsEl = HTMLElement & { webkitRequestFullscreen?: () => void };
 
@@ -103,11 +106,13 @@ export function Pitch({ sections, overrides, mapSvg, logos, exitHref = "/", vari
           io.unobserve(entry.target);
         }
       },
-      { root: box, rootMargin: "0px 0px -10% 0px", threshold: 0.1 },
+      // In the draft a section is exactly one screen and never scrolls further,
+      // so whatever sits in its last tenth has to count as on screen too.
+      { root: box, rootMargin: draft ? "0px" : "0px 0px -10% 0px", threshold: 0.1 },
     );
     for (const el of targets) io.observe(el);
     return () => io.disconnect();
-  }, [sections]);
+  }, [sections, draft]);
 
   // Scroll progress.
   useEffect(() => {
@@ -186,6 +191,26 @@ export function Pitch({ sections, overrides, mapSvg, logos, exitHref = "/", vari
       document.removeEventListener("webkitfullscreenchange", onChange);
     };
   }, [draft]);
+
+  // The draft is a fixed canvas scaled to the window (see "DRAFT: FIXED LAYOUT"
+  // in globals.css, which holds the same numbers). CSS works the scale out on
+  // its own; this repeats it in plain arithmetic for browsers without atan2().
+  useEffect(() => {
+    if (!draft) return;
+    const el = root.current;
+    if (!el) return;
+    const fit = () => {
+      if (window.innerWidth < 1024) {
+        el.style.removeProperty("--k");
+        return;
+      }
+      const designW = navOpen ? FIXED.menu + FIXED.stageW : FIXED.stageW;
+      el.style.setProperty("--k", String(Math.min(window.innerWidth / designW, window.innerHeight / FIXED.stageH)));
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [draft, navOpen]);
 
   // Keyboard.
   useEffect(() => {
@@ -394,7 +419,7 @@ function SectionBody({ section, ctx }: { section: DeckSection; ctx: DeckCtx }) {
   const blocks = section.blocks;
   const key = (i: number) => `${section.id}-${i}`;
   const column = (items: typeof blocks, offset: number) => (
-    <div style={{ display: "grid", gap: "clamp(18px, 2.2vh, 38px)", alignContent: "center", minWidth: 0 }}>
+    <div style={{ display: "grid", gap: "clamp(18px, calc(2.2 * var(--vh)), 38px)", alignContent: "center", minWidth: 0 }}>
       {items.map((block, i) => (
         <BlockView key={key(offset + i)} block={block} ctx={ctx} />
       ))}

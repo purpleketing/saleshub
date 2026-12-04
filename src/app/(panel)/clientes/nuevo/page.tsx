@@ -2,12 +2,12 @@ import Link from "next/link";
 import { requireRole } from "@/lib/dal";
 import { ClientForm } from "../ClientForm";
 
-export const metadata = { title: "New client | Purple Pitch" };
+export const metadata = { title: "New client | Purple Sales Presentation" };
 
 export default async function NewClientPage() {
   await requireRole("admin", "sales");
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-xl">
       <Link href="/clientes" className="text-sm font-medium text-purple hover:underline">
         Back to clients
       </Link>

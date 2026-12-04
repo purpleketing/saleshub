@@ -7,7 +7,7 @@ import { parseOverrides } from "@/lib/deck/overrides-schema";
 import { defaultOverrides } from "@/lib/deck/types";
 import { PresentationEditor } from "./PresentationEditor";
 
-export const metadata = { title: "Edit presentation | Purple Pitch" };
+export const metadata = { title: "Edit presentation | Purple Sales Presentation" };
 
 export default async function EditPresentationPage({ params }: { params: Promise<{ id: string }> }) {
   await requireRole("admin", "sales");
@@ -22,24 +22,29 @@ export default async function EditPresentationPage({ params }: { params: Promise
 
   return (
     <div>
-      {client ? (
-        <Link href={`/clientes/${client.id}`} className="text-sm font-medium text-purple hover:underline">
-          Back to {client.name}
-        </Link>
-      ) : null}
+      <Link href="/clientes" className="text-sm font-medium text-purple hover:underline">
+        Back to clients
+      </Link>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold text-purple">{presentation.title}</h1>
-          <p className="mt-2 text-ink/70">Change the numbers for this client. The rest of the pitch stays the same for everyone.</p>
+          <h1 className="text-3xl font-extrabold text-purple">{client?.name ?? presentation.title}</h1>
+          <p className="mt-2 text-ink/70">Change the numbers for this client. The rest of the presentation stays the same for everyone.</p>
         </div>
-        <a
-          href={`/presentar/${presentation.id}`}
-          target="_blank"
-          rel="noreferrer"
-          className="rounded-xl bg-purple px-5 py-3 font-extrabold text-paper hover:bg-purple-deep"
-        >
-          Present
-        </a>
+        <div className="flex flex-wrap items-center gap-2">
+          {client ? (
+            <Link href={`/clientes/${client.id}/editar`} className="rounded-xl px-4 py-3 font-medium text-purple hover:bg-mist">
+              Edit client
+            </Link>
+          ) : null}
+          <a
+            href={`/presentar/${presentation.id}`}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-xl bg-purple px-5 py-3 font-extrabold text-paper hover:bg-purple-deep"
+          >
+            Present
+          </a>
+        </div>
       </div>
 
       <div className="mt-8">

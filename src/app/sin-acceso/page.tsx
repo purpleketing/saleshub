@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Brand";
 
-export const metadata = { title: "No access | Purple Pitch" };
+export const metadata = { title: "No access | Purple Sales Presentation" };
 
 /** Shown when a Google account signs in but is not in the users table, or is inactive. */
 export default function NoAccessPage() {
@@ -13,7 +13,7 @@ export default function NoAccessPage() {
         </div>
         <h1 className="mt-8 text-3xl font-extrabold text-purple">Your account does not have access.</h1>
         <p className="mt-4 leading-relaxed text-ink/75">
-          Ask an administrator to add your email to Purple Pitch, then sign in again.
+          Ask an administrator to add your email, then sign in again.
         </p>
         <Link
           href="/login"

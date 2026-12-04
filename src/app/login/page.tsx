@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { auth, signIn } from "@/auth";
 import { Logo } from "@/components/brand/Brand";
 
-export const metadata = { title: "Sign in | Purple Pitch" };
+export const metadata = { title: "Sign in | Purple Sales Presentation" };
 
 /** Only same-site relative paths are allowed as a post-login destination. */
 function safeRedirect(from: string | string[] | undefined): string {

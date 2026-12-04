@@ -1,6 +1,6 @@
-// Panel chrome capture: screenshots the main panel screens with the left menu
-// at desktop width and the top bar on a phone.
-//   node qa/panel.js qa/panel
+// Panel capture: screenshots the three panel screens with the top bar at
+// desktop width and on a phone.
+//   node qa/panel.js qa/panel        (QA_BASE_URL to test another port)
 require('dotenv').config();
 const fs = require('fs');
 const crypto = require('crypto');
@@ -31,7 +31,9 @@ const EMAIL = (process.env.SEED_ADMIN_EMAILS || '').split(',')[0].trim();
     userId: user.id,
     expires: Timestamp.fromDate(new Date(Date.now() + 30 * 60 * 1000)),
   });
-  const firstLead = (await db.collection('leads').where('archivedAt', '==', null).limit(1).get()).docs[0];
+  // any live presentation, to show the editor
+  const presentations = await db.collection('presentations').limit(20).get();
+  const firstPresentation = presentations.docs.find((p) => p.get('archivedAt') === null);
 
   const browser = await chromium.launch();
   const errors = [];
@@ -42,12 +44,13 @@ const EMAIL = (process.env.SEED_ADMIN_EMAILS || '').split(',')[0].trim();
     ]);
     const page = await context.newPage();
     page.on('pageerror', (err) => errors.push(`${name}: ${err.message}`));
-    const screens = [['dashboard', '/'], ['leads', '/leads'], ['clients', '/clientes'], ['import', '/leads/importar']];
-    if (firstLead) screens.push(['lead', `/leads/${firstLead.id}`]);
+    const screens = [['clients', '/clientes'], ['new-client', '/clientes/nuevo']];
+    if (firstPresentation) screens.push(['editor', `/presentaciones/${firstPresentation.id}/editar`]);
     for (const [screen, url] of screens) {
       await page.goto(`${BASE}${url}`, { waitUntil: 'networkidle' });
-      await page.screenshot({ path: path.join(OUT, `${name}-${screen}.png`), fullPage: screen === 'lead' });
-      console.log(`${name}-${screen}`);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      await page.screenshot({ path: path.join(OUT, `${name}-${screen}.png`), fullPage: screen === 'editor' });
+      console.log(`${name}-${screen}${overflow > 0 ? `  PAGE SCROLLS SIDEWAYS by ${overflow}px` : ''}`);
     }
     await context.close();
   }

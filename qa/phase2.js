@@ -26,8 +26,8 @@ async function status(path, headers = {}) {
   check('/ without session redirects to /login', r.code === 307 && r.location.endsWith('/login'), `${r.code} ${r.location}`);
   r = await status('/presentar/demo');
   check('/presentar/demo keeps the destination', r.code === 307 && r.location.includes('from=%2Fpresentar%2Fdemo'), `${r.code} ${r.location}`);
-  r = await status('/admin/usuarios');
-  check('/admin/usuarios without session redirects to /login', r.code === 307 && r.location.includes('/login'), `${r.code}`);
+  r = await status('/clientes');
+  check('/clientes without session redirects to /login', r.code === 307 && r.location.includes('/login'), `${r.code}`);
 
   // 2. Public pages render.
   r = await status('/login');

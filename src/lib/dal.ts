@@ -59,7 +59,7 @@ export async function requireUser(): Promise<CurrentUser> {
   return result.user;
 }
 
-/** Same as requireUser, and also sends users without one of the roles back to the dashboard. */
+/** Same as requireUser, and also sends users without one of the roles back to the start. */
 export async function requireRole(...roles: Role[]): Promise<CurrentUser> {
   const user = await requireUser();
   if (!roles.includes(user.role)) redirect("/");

@@ -5,7 +5,7 @@ import { getClient } from "@/lib/data/clients";
 import { ClientForm } from "../../ClientForm";
 import { archiveClientAction } from "../../actions";
 
-export const metadata = { title: "Edit client | Purple Pitch" };
+export const metadata = { title: "Edit client | Purple Sales Presentation" };
 
 export default async function EditClientPage({ params }: { params: Promise<{ id: string }> }) {
   await requireRole("admin", "sales");
@@ -14,7 +14,7 @@ export default async function EditClientPage({ params }: { params: Promise<{ id:
   if (!client) notFound();
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-xl">
       <Link href={`/clientes/${client.id}`} className="text-sm font-medium text-purple hover:underline">
         Back to {client.name}
       </Link>
@@ -26,7 +26,7 @@ export default async function EditClientPage({ params }: { params: Promise<{ id:
       <section className="mt-8 rounded-2xl border border-red-200 bg-paper p-6">
         <h2 className="font-extrabold text-ink">Archive this client</h2>
         <p className="mt-1 text-sm text-ink/60">
-          The client and their presentations leave the lists. Nothing is deleted, so an admin can bring them back.
+          The client and their presentation leave the list. Nothing is deleted, so an admin can bring them back.
         </p>
         <form action={archiveClientAction} className="mt-4">
           <input type="hidden" name="id" value={client.id} />

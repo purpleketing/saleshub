@@ -1,5 +1,5 @@
 {
-  "name": "purple-pitch",
+  "name": "purple-pitch-light",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -17,7 +17,6 @@
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "server-only": "0.0.1",
-    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
     "zod": "4.6.1"
   },
   "devDependencies": {

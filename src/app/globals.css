@@ -54,8 +54,12 @@ body {
    on a call and a phone.
    ================================================================== */
 .pitch {
+  /* Viewport units go through these, so a variant can freeze them (see the fixed draft). */
+  --vw: 1vw;
+  --vh: 1vh;
+  --sh: 100dvh;
   display: grid;
-  grid-template-columns: clamp(230px, 17vw, 310px) 1fr;
+  grid-template-columns: clamp(230px, calc(17 * var(--vw)), 310px) 1fr;
   height: 100dvh;
   overflow: hidden;
   background: var(--paper);
@@ -90,8 +94,8 @@ body {
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: clamp(10px, 1.2vh, 18px);
-  padding: clamp(14px, 1.8vh, 26px) clamp(12px, 1vw, 20px);
+  gap: clamp(10px, calc(1.2 * var(--vh)), 18px);
+  padding: clamp(14px, calc(1.8 * var(--vh)), 26px) clamp(12px, calc(1 * var(--vw)), 20px);
   background: var(--paper);
   border-right: 1px solid var(--line);
   overflow: hidden;
@@ -133,13 +137,13 @@ body {
   align-items: center;
   gap: 10px;
   width: 100%;
-  padding: clamp(5px, 0.6vh, 8px) 12px;
+  padding: clamp(5px, calc(0.6 * var(--vh)), 8px) 12px;
   border: 0;
   border-radius: 10px;
   background: transparent;
   color: var(--ink-soft);
   font-family: inherit;
-  font-size: clamp(11.5px, 0.8vw, 13.5px);
+  font-size: clamp(11.5px, calc(0.8 * var(--vw)), 13.5px);
   font-weight: 600;
   text-align: left;
   cursor: pointer;
@@ -152,7 +156,7 @@ body {
 .nav__item--child {
   padding-left: 30px;
   font-weight: 500;
-  font-size: clamp(10.5px, 0.72vw, 12.5px);
+  font-size: clamp(10.5px, calc(0.72 * var(--vw)), 12.5px);
 }
 .nav__item--active {
   background: rgba(93, 0, 151, 0.08);
@@ -227,13 +231,13 @@ body {
 
 .sec {
   position: relative;
-  min-height: 100dvh;
+  min-height: var(--sh);
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(24px, 3vh, 48px);
-  padding: clamp(52px, 7vh, 104px) clamp(28px, 4.4vw, 104px);
+  gap: clamp(24px, calc(3 * var(--vh)), 48px);
+  padding: clamp(52px, calc(7 * var(--vh)), 104px) clamp(28px, calc(4.4 * var(--vw)), 104px);
   overflow: hidden;
   border-bottom: 1px solid var(--line);
 }
@@ -247,10 +251,10 @@ body {
 .sec::before {
   content: "";
   position: absolute;
-  right: -12vw;
-  top: -16vh;
-  width: 42vw;
-  height: 42vw;
+  right: calc(-12 * var(--vw));
+  top: calc(-16 * var(--vh));
+  width: calc(42 * var(--vw));
+  height: calc(42 * var(--vw));
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(93, 0, 151, 0.05), transparent 72%);
   pointer-events: none;
@@ -262,61 +266,61 @@ body {
 .sec__head {
   display: flex;
   flex-direction: column;
-  gap: clamp(10px, 1.2vh, 18px);
+  gap: clamp(10px, calc(1.2 * var(--vh)), 18px);
   max-width: 1100px;
 }
 .sec__body {
   display: flex;
   flex-direction: column;
-  gap: clamp(22px, 2.6vh, 44px);
+  gap: clamp(22px, calc(2.6 * var(--vh)), 44px);
 }
 /* Title on the left, content on the right, both centred against each other. */
 .sec__aside {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(28px, 3.4vw, 80px);
+  gap: clamp(28px, calc(3.4 * var(--vw)), 80px);
   align-items: center;
 }
 .sec--split .sec__body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(28px, 3vw, 72px);
+  gap: clamp(28px, calc(3 * var(--vw)), 72px);
   align-items: center;
 }
 
 /* ---------- fluid type ---------- */
 .t-hero {
-  font-size: clamp(42px, 5.6vw, 108px);
+  font-size: clamp(42px, calc(5.6 * var(--vw)), 108px);
   line-height: 0.98;
   letter-spacing: -0.04em;
   color: var(--purple);
 }
 .t-title {
-  font-size: clamp(32px, 3.8vw, 68px);
+  font-size: clamp(32px, calc(3.8 * var(--vw)), 68px);
   letter-spacing: -0.03em;
   color: var(--purple);
 }
 .t-sub {
-  font-size: clamp(22px, 1.9vw, 34px);
+  font-size: clamp(22px, calc(1.9 * var(--vw)), 34px);
 }
 .t-item {
-  font-size: clamp(16px, 1.25vw, 24px);
+  font-size: clamp(16px, calc(1.25 * var(--vw)), 24px);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
 .t-lede {
-  font-size: clamp(17px, 1.35vw, 27px);
+  font-size: clamp(17px, calc(1.35 * var(--vw)), 27px);
   font-weight: 500;
   line-height: 1.45;
 }
 .t-body {
-  font-size: clamp(14px, 1.02vw, 19px);
+  font-size: clamp(14px, calc(1.02 * var(--vw)), 19px);
   font-weight: 400;
   line-height: 1.66;
 }
 .t-micro {
-  font-size: clamp(10px, 0.72vw, 13px);
+  font-size: clamp(10px, calc(0.72 * var(--vw)), 13px);
   font-weight: 800;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -332,7 +336,7 @@ body {
 }
 .rule {
   height: 3px;
-  width: clamp(52px, 4.6vw, 88px);
+  width: clamp(52px, calc(4.6 * var(--vw)), 88px);
   border-radius: 999px;
   background: var(--purple);
   opacity: 0.9;
@@ -343,9 +347,9 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: clamp(7px, 0.7vh, 11px) clamp(14px, 1.2vw, 22px);
+  padding: clamp(7px, calc(0.7 * var(--vh)), 11px) clamp(14px, calc(1.2 * var(--vw)), 22px);
   border-radius: 999px;
-  font-size: clamp(10px, 0.72vw, 13px);
+  font-size: clamp(10px, calc(0.72 * var(--vw)), 13px);
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -366,8 +370,8 @@ body {
   color: var(--paper);
 }
 .card {
-  border-radius: clamp(16px, 1.4vw, 26px);
-  padding: clamp(20px, 1.9vw, 36px);
+  border-radius: clamp(16px, calc(1.4 * var(--vw)), 26px);
+  padding: clamp(20px, calc(1.9 * var(--vw)), 36px);
   background: var(--paper);
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
@@ -379,7 +383,7 @@ body {
 .frame {
   position: relative;
   overflow: hidden;
-  border-radius: clamp(16px, 1.6vw, 30px);
+  border-radius: clamp(16px, calc(1.6 * var(--vw)), 30px);
   background: var(--soft);
 }
 .frame > img {
@@ -395,7 +399,7 @@ body {
   position: relative;
   width: 100%;
   aspect-ratio: 5 / 5.4;
-  max-height: 72vh;
+  max-height: calc(72 * var(--vh));
 }
 .collage__a {
   position: absolute;
@@ -410,7 +414,7 @@ body {
   bottom: 0;
   width: 66%;
   aspect-ratio: 4 / 3;
-  border: clamp(6px, 0.6vw, 10px) solid var(--paper);
+  border: clamp(6px, calc(0.6 * var(--vw)), 10px) solid var(--paper);
   box-shadow: 0 30px 60px -34px rgba(20, 5, 28, 0.35);
 }
 
@@ -420,16 +424,16 @@ body {
 }
 .figure--wide {
   aspect-ratio: 16 / 9;
-  max-height: 58vh;
+  max-height: calc(58 * var(--vh));
 }
 .figure--square {
   aspect-ratio: 1;
-  max-width: min(100%, 52vh);
+  max-width: min(100%, calc(52 * var(--vh)));
 }
 .figure--portrait {
   aspect-ratio: 4 / 5;
-  max-height: 66vh;
-  max-width: min(100%, calc(66vh * 0.8));
+  max-height: calc(66 * var(--vh));
+  max-width: min(100%, calc(calc(66 * var(--vh)) * 0.8));
 }
 /* A logo or graphic shown whole, with air around it, never cropped. */
 .figure--contain {
@@ -438,24 +442,24 @@ body {
 }
 .figure--contain > img {
   object-fit: contain;
-  padding: clamp(28px, 3.4vw, 64px);
+  padding: clamp(28px, calc(3.4 * var(--vw)), 64px);
 }
 
 /* ---------- block layouts ---------- */
 .grid-auto {
   display: grid;
-  gap: clamp(14px, 1.4vw, 26px);
+  gap: clamp(14px, calc(1.4 * var(--vw)), 26px);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
 }
 .grid-3 {
   display: grid;
-  gap: clamp(16px, 1.6vw, 30px);
+  gap: clamp(16px, calc(1.6 * var(--vw)), 30px);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
 }
 .paras {
   display: flex;
   flex-direction: column;
-  gap: clamp(10px, 1vh, 18px);
+  gap: clamp(10px, calc(1 * var(--vh)), 18px);
 }
 .paras p {
   text-align: justify;
@@ -464,58 +468,58 @@ body {
 .checks {
   display: flex;
   flex-direction: column;
-  gap: clamp(10px, 1vh, 16px);
+  gap: clamp(10px, calc(1 * var(--vh)), 16px);
 }
 .checks li {
   display: grid;
-  grid-template-columns: clamp(24px, 2vw, 32px) 1fr;
-  gap: clamp(12px, 1vw, 18px);
+  grid-template-columns: clamp(24px, calc(2 * var(--vw)), 32px) 1fr;
+  gap: clamp(12px, calc(1 * var(--vw)), 18px);
   align-items: start;
-  font-size: clamp(14px, 1.08vw, 21px);
+  font-size: clamp(14px, calc(1.08 * var(--vw)), 21px);
   line-height: 1.5;
 }
 .tick {
   display: grid;
   place-items: center;
-  width: clamp(24px, 2vw, 32px);
-  height: clamp(24px, 2vw, 32px);
+  width: clamp(24px, calc(2 * var(--vw)), 32px);
+  height: clamp(24px, calc(2 * var(--vw)), 32px);
   border-radius: 50%;
   background: rgba(93, 0, 151, 0.08);
   color: var(--purple);
-  font-size: clamp(11px, 0.8vw, 15px);
+  font-size: clamp(11px, calc(0.8 * var(--vw)), 15px);
   font-weight: 800;
 }
 .numbered {
   display: grid;
-  gap: clamp(12px, 1.2vw, 20px);
+  gap: clamp(12px, calc(1.2 * var(--vw)), 20px);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
 }
 .numbered .n {
   display: grid;
   place-items: center;
-  width: clamp(34px, 2.6vw, 46px);
-  height: clamp(34px, 2.6vw, 46px);
-  border-radius: clamp(10px, 0.9vw, 14px);
+  width: clamp(34px, calc(2.6 * var(--vw)), 46px);
+  height: clamp(34px, calc(2.6 * var(--vw)), 46px);
+  border-radius: clamp(10px, calc(0.9 * var(--vw)), 14px);
   background: rgba(93, 0, 151, 0.08);
   color: var(--purple);
-  font-size: clamp(14px, 1vw, 20px);
+  font-size: clamp(14px, calc(1 * var(--vw)), 20px);
   font-weight: 800;
-  margin-bottom: clamp(10px, 1vh, 16px);
+  margin-bottom: clamp(10px, calc(1 * var(--vh)), 16px);
 }
 .points {
   display: flex;
   flex-direction: column;
-  gap: clamp(16px, 1.8vh, 28px);
+  gap: clamp(16px, calc(1.8 * var(--vh)), 28px);
 }
 .points li {
   display: grid;
-  grid-template-columns: clamp(9px, 0.7vw, 12px) 1fr;
-  gap: clamp(12px, 1vw, 20px);
+  grid-template-columns: clamp(9px, calc(0.7 * var(--vw)), 12px) 1fr;
+  gap: clamp(12px, calc(1 * var(--vw)), 20px);
   align-items: start;
 }
 .points .dot {
-  width: clamp(9px, 0.7vw, 12px);
-  height: clamp(9px, 0.7vw, 12px);
+  width: clamp(9px, calc(0.7 * var(--vw)), 12px);
+  height: clamp(9px, calc(0.7 * var(--vw)), 12px);
   border-radius: 999px;
   background: var(--purple);
   margin-top: 0.6em;
@@ -524,20 +528,20 @@ body {
 /* ---------- stats ---------- */
 .stats {
   display: grid;
-  gap: clamp(12px, 1.2vw, 22px);
+  gap: clamp(12px, calc(1.2 * var(--vw)), 22px);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
 }
 .stat {
   display: grid;
   align-content: center;
   justify-items: center;
-  gap: clamp(8px, 1vh, 14px);
-  min-height: clamp(130px, 16vh, 190px);
+  gap: clamp(8px, calc(1 * var(--vh)), 14px);
+  min-height: clamp(130px, calc(16 * var(--vh)), 190px);
   text-align: center;
-  padding: clamp(18px, 1.6vw, 28px) clamp(12px, 1vw, 18px);
+  padding: clamp(18px, calc(1.6 * var(--vw)), 28px) clamp(12px, calc(1 * var(--vw)), 18px);
 }
 .stat__value {
-  font-size: clamp(42px, 4.6vw, 82px);
+  font-size: clamp(42px, calc(4.6 * var(--vw)), 82px);
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1;
@@ -545,10 +549,10 @@ body {
   white-space: nowrap;
 }
 .stat__value--long {
-  font-size: clamp(24px, 2.3vw, 42px);
+  font-size: clamp(24px, calc(2.3 * var(--vw)), 42px);
 }
 .stat__label {
-  font-size: clamp(11px, 0.8vw, 15px);
+  font-size: clamp(11px, calc(0.8 * var(--vw)), 15px);
   color: var(--ink-soft);
   line-height: 1.4;
   max-width: 18ch;
@@ -557,7 +561,7 @@ body {
 /* ---------- prices ---------- */
 .price-cards {
   display: grid;
-  gap: clamp(14px, 1.4vw, 26px);
+  gap: clamp(14px, calc(1.4 * var(--vw)), 26px);
   grid-template-columns: minmax(0, 1fr);
   justify-items: start;
 }
@@ -567,31 +571,31 @@ body {
 .price-cards .card {
   width: fit-content;
   max-width: 100%;
-  padding: clamp(24px, 2.2vw, 40px) clamp(28px, 2.6vw, 48px);
+  padding: clamp(24px, calc(2.2 * var(--vw)), 40px) clamp(28px, calc(2.6 * var(--vw)), 48px);
 }
 .price-cards .card > div:first-child {
-  gap: clamp(24px, 2.6vw, 52px);
+  gap: clamp(24px, calc(2.6 * var(--vw)), 52px);
 }
 .price-row {
   display: flex;
   align-items: stretch;
   flex-wrap: wrap;
-  gap: clamp(18px, 1.8vw, 34px);
-  row-gap: clamp(16px, 1.8vh, 26px);
-  margin-top: clamp(14px, 1.6vh, 26px);
+  gap: clamp(18px, calc(1.8 * var(--vw)), 34px);
+  row-gap: clamp(16px, calc(1.8 * var(--vh)), 26px);
+  margin-top: clamp(14px, calc(1.6 * var(--vh)), 26px);
 }
 .price-row > * + * {
-  padding-left: clamp(20px, 2vw, 40px);
+  padding-left: clamp(20px, calc(2 * var(--vw)), 40px);
   border-left: 1px solid var(--line-strong);
 }
 .price-item .label {
   display: block;
-  font-size: clamp(10px, 0.7vw, 13px);
+  font-size: clamp(10px, calc(0.7 * var(--vw)), 13px);
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink-soft);
-  margin-bottom: clamp(6px, 0.8vh, 12px);
+  margin-bottom: clamp(6px, calc(0.8 * var(--vh)), 12px);
 }
 .price {
   display: flex;
@@ -600,13 +604,13 @@ body {
   color: var(--purple);
 }
 .price .cur {
-  font-size: clamp(15px, 1.2vw, 26px);
+  font-size: clamp(15px, calc(1.2 * var(--vw)), 26px);
   font-weight: 800;
   opacity: 0.7;
   margin-top: 0.2em;
 }
 .price .val {
-  font-size: clamp(36px, 3.7vw, 72px);
+  font-size: clamp(36px, calc(3.7 * var(--vw)), 72px);
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 0.92;
@@ -615,14 +619,14 @@ body {
 .price .to {
   align-self: center;
   margin: 0 8px;
-  font-size: clamp(12px, 0.9vw, 18px);
+  font-size: clamp(12px, calc(0.9 * var(--vw)), 18px);
   font-weight: 500;
   color: var(--ink-soft);
 }
 
 /* ---------- logo marquee ---------- */
 .marquee {
-  --chip-w: clamp(190px, 15vw, 268px);
+  --chip-w: clamp(190px, calc(15 * var(--vw)), 268px);
   position: relative;
   overflow: hidden;
   /* A generous fade on both ends, so a half-visible logo reads as the strip
@@ -631,13 +635,13 @@ body {
   mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
 }
 .marquee + .marquee {
-  margin-top: clamp(12px, 1.4vh, 24px);
+  margin-top: clamp(12px, calc(1.4 * var(--vh)), 24px);
 }
 .marquee__track {
   display: flex;
   align-items: center;
   width: max-content;
-  gap: clamp(14px, 1.4vw, 26px);
+  gap: clamp(14px, calc(1.4 * var(--vw)), 26px);
   animation: marquee-left 52s linear infinite;
 }
 .marquee--reverse .marquee__track {
@@ -671,8 +675,8 @@ body {
      loses to the stretched line box. */
   width: var(--chip-w);
   height: calc(var(--chip-w) * 5 / 13);
-  padding: clamp(6px, 0.5vw, 10px) clamp(10px, 0.8vw, 16px);
-  border-radius: clamp(12px, 1.1vw, 20px);
+  padding: clamp(6px, calc(0.5 * var(--vw)), 10px) clamp(10px, calc(0.8 * var(--vw)), 16px);
+  border-radius: clamp(12px, calc(1.1 * var(--vw)), 20px);
   background: var(--paper);
   border: 1px solid var(--line);
 }
@@ -688,30 +692,30 @@ body {
 /* ---------- timeline ---------- */
 .timeline {
   display: grid;
-  gap: clamp(12px, 1.2vw, 22px);
+  gap: clamp(12px, calc(1.2 * var(--vw)), 22px);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
 }
 .timeline__step {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: clamp(10px, 1vh, 16px);
-  padding-top: clamp(14px, 1.4vh, 22px);
+  gap: clamp(10px, calc(1 * var(--vh)), 16px);
+  padding-top: clamp(14px, calc(1.4 * var(--vh)), 22px);
   border-top: 1px solid var(--line-strong);
 }
 .timeline__step .n {
   display: grid;
   place-items: center;
-  width: clamp(30px, 2.3vw, 40px);
-  height: clamp(30px, 2.3vw, 40px);
+  width: clamp(30px, calc(2.3 * var(--vw)), 40px);
+  height: clamp(30px, calc(2.3 * var(--vw)), 40px);
   border-radius: 999px;
   background: rgba(93, 0, 151, 0.08);
   color: var(--purple);
-  font-size: clamp(12px, 0.95vw, 17px);
+  font-size: clamp(12px, calc(0.95 * var(--vw)), 17px);
   font-weight: 800;
 }
 .timeline__step p {
-  font-size: clamp(13px, 0.95vw, 18px);
+  font-size: clamp(13px, calc(0.95 * var(--vw)), 18px);
   font-weight: 500;
   line-height: 1.45;
 }
@@ -719,11 +723,11 @@ body {
 /* ---------- presenter tools ---------- */
 .notes {
   position: fixed;
-  left: calc(clamp(230px, 17vw, 310px) + 18px);
+  left: calc(clamp(230px, calc(17 * var(--vw)), 310px) + 18px);
   bottom: 18px;
   z-index: 7;
-  width: min(420px, 32vw);
-  max-height: 46vh;
+  width: min(420px, calc(32 * var(--vw)));
+  max-height: calc(46 * var(--vh));
   overflow-y: auto;
   padding: 16px 18px;
   border-radius: 14px;
@@ -832,7 +836,7 @@ body {
    arrow, a full screen that fills the window, and the hiring journey.
    ================================================================== */
 .pitch--draft {
-  --nav-w: clamp(230px, 17vw, 310px);
+  --nav-w: clamp(230px, calc(17 * var(--vw)), 310px);
   position: relative;
   grid-template-columns: var(--nav-w) 1fr;
   transition: grid-template-columns 320ms ease;
@@ -903,63 +907,63 @@ body {
 
 /* ---------- larger type, tighter margins ---------- */
 .pitch--draft .sec {
-  gap: clamp(20px, 2.6vh, 44px);
-  padding: clamp(30px, 4.2vh, 68px) clamp(34px, 4vw, 96px);
+  gap: clamp(20px, calc(2.6 * var(--vh)), 44px);
+  padding: clamp(30px, calc(4.2 * var(--vh)), 68px) clamp(34px, calc(4 * var(--vw)), 96px);
 }
 .pitch--draft .t-title {
-  font-size: clamp(38px, 4.3vw, 80px);
+  font-size: clamp(38px, calc(4.3 * var(--vw)), 80px);
 }
 .pitch--draft .t-sub {
-  font-size: clamp(25px, 2.15vw, 40px);
+  font-size: clamp(25px, calc(2.15 * var(--vw)), 40px);
 }
 .pitch--draft .t-item {
-  font-size: clamp(20px, 1.55vw, 30px);
+  font-size: clamp(20px, calc(1.55 * var(--vw)), 30px);
 }
 .pitch--draft .t-lede {
-  font-size: clamp(22px, 1.75vw, 34px);
+  font-size: clamp(22px, calc(1.75 * var(--vw)), 34px);
   line-height: 1.38;
 }
 .pitch--draft .t-body {
-  font-size: clamp(18px, 1.32vw, 25px);
+  font-size: clamp(18px, calc(1.32 * var(--vw)), 25px);
   line-height: 1.55;
 }
 .pitch--draft .t-micro,
 .pitch--draft .chip,
 .pitch--draft .price-item .label {
-  font-size: clamp(12.5px, 0.9vw, 16px);
+  font-size: clamp(12.5px, calc(0.9 * var(--vw)), 16px);
 }
 .pitch--draft .measure {
   max-width: 66ch;
 }
 .pitch--draft .checks li {
-  font-size: clamp(18px, 1.32vw, 25px);
+  font-size: clamp(18px, calc(1.32 * var(--vw)), 25px);
 }
 .pitch--draft .nav__item {
-  font-size: clamp(13px, 0.9vw, 15.5px);
+  font-size: clamp(13px, calc(0.9 * var(--vw)), 15.5px);
 }
 .pitch--draft .nav__item--child {
-  font-size: clamp(12px, 0.82vw, 14px);
+  font-size: clamp(12px, calc(0.82 * var(--vw)), 14px);
 }
 .pitch--draft .figure--wide {
-  max-height: 78vh;
+  max-height: calc(78 * var(--vh));
 }
 .pitch--draft .figure--square {
-  max-width: min(100%, 64vh);
+  max-width: min(100%, calc(64 * var(--vh)));
 }
 .pitch--draft .figure--portrait {
-  max-height: 78vh;
-  max-width: min(100%, calc(78vh * 0.8));
+  max-height: calc(78 * var(--vh));
+  max-width: min(100%, calc(calc(78 * var(--vh)) * 0.8));
 }
 .pitch--draft .collage {
-  max-height: 80vh;
+  max-height: calc(80 * var(--vh));
 }
 .pitch--draft .numbered .n {
-  width: clamp(40px, 3vw, 54px);
-  height: clamp(40px, 3vw, 54px);
-  font-size: clamp(17px, 1.2vw, 23px);
+  width: clamp(40px, calc(3 * var(--vw)), 54px);
+  height: clamp(40px, calc(3 * var(--vw)), 54px);
+  font-size: clamp(17px, calc(1.2 * var(--vw)), 23px);
 }
 .pitch--draft .price .val {
-  font-size: clamp(44px, 4.4vw, 86px);
+  font-size: clamp(44px, calc(4.4 * var(--vw)), 86px);
 }
 
 /* ---------- the hiring journey: phases, then numbered steps ---------- */
@@ -967,7 +971,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
-  gap: clamp(16px, 1.6vw, 30px);
+  gap: clamp(16px, calc(1.6 * var(--vw)), 30px);
 }
 .journey__phase {
   flex-basis: 0;
@@ -977,8 +981,8 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: clamp(10px, 1vw, 18px);
-  margin-bottom: clamp(18px, 2.2vh, 34px);
+  gap: clamp(10px, calc(1 * var(--vw)), 18px);
+  margin-bottom: clamp(18px, calc(2.2 * var(--vh)), 34px);
 }
 .journey__head h3 {
   color: var(--purple);
@@ -986,27 +990,27 @@ body {
 .journey__steps {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
-  gap: clamp(16px, 2.2vh, 34px) clamp(16px, 1.6vw, 30px);
+  gap: clamp(16px, calc(2.2 * var(--vh)), 34px) clamp(16px, calc(1.6 * var(--vw)), 30px);
 }
 .journey__step {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  gap: clamp(12px, 1vw, 18px);
+  gap: clamp(12px, calc(1 * var(--vw)), 18px);
 }
 .journey__step .n {
   display: grid;
   place-items: center;
-  width: clamp(42px, 3.2vw, 58px);
-  height: clamp(42px, 3.2vw, 58px);
+  width: clamp(42px, calc(3.2 * var(--vw)), 58px);
+  height: clamp(42px, calc(3.2 * var(--vw)), 58px);
   border-radius: 999px;
   background: var(--purple);
   color: var(--paper);
-  font-size: clamp(18px, 1.35vw, 26px);
+  font-size: clamp(18px, calc(1.35 * var(--vw)), 26px);
   font-weight: 800;
 }
 .journey__step p {
-  font-size: clamp(18px, 1.35vw, 26px);
+  font-size: clamp(18px, calc(1.35 * var(--vw)), 26px);
   font-weight: 600;
   line-height: 1.3;
 }
@@ -1014,7 +1018,7 @@ body {
 /* ---------- draft: section-specific touches ---------- */
 /* The punchline of Purple Value reads as a headline, not as a caption. */
 .pitch--draft #purple-value .t-lede {
-  font-size: clamp(27px, 2.3vw, 44px);
+  font-size: clamp(27px, calc(2.3 * var(--vw)), 44px);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.15;
@@ -1033,11 +1037,679 @@ body {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
 }
 .pitch--draft .cta-question {
-  font-size: clamp(22px, 1.75vw, 34px);
+  font-size: clamp(22px, calc(1.75 * var(--vw)), 34px);
   font-weight: 500;
 }
 @media (min-width: 1024px) {
   .pitch--draft #how-we-vet .numbered {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ==================================================================
+   DRAFT: FIXED LAYOUT (Tarek, 2026-12-04)
+   From 1024 px up the draft stops being fluid. It is drawn once on a
+   fixed canvas, 2400 x 1170 with the menu open (a 320 menu and a
+   2080 x 1170 stage, 16:9) and 2080 x 1170 with it folded, and the whole
+   canvas is scaled to the window as one piece. Nothing reflows: the same
+   line breaks and the same positions on every screen, and every section
+   is exactly one screen. The reference is a maximised browser on a
+   1080p screen at 80% zoom, the size Tarek picked.
+
+   --vw and --vh are frozen at the reference window, so every measure
+   written with them above resolves to one number. --k is the scale: the
+   canvas covers the window, so a window of another shape gets more air
+   around the content, never bars.
+   ================================================================== */
+@media (min-width: 1024px) {
+  .pitch--draft {
+    --design-w: 2400px;
+    --design-h: 1170px;
+    --frame: 2080px;
+    --nav-w: 320px;
+    --vw: 24px;
+    --vh: 11.7px;
+    /* tan(atan2(a, b)) is a / b without units. Pitch.tsx also sets --k inline, for browsers without it. */
+    --k: min(tan(atan2(100vw, var(--design-w))), tan(atan2(100dvh, var(--design-h))));
+    --sh: calc(100dvh / var(--k));
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: auto;
+    bottom: auto;
+    width: calc(100vw / var(--k));
+    height: var(--sh);
+    transform: scale(var(--k));
+    transform-origin: 0 0;
+  }
+  .pitch--draft.pitch--nav-closed {
+    --design-w: 2080px;
+  }
+  .pitch--draft .stage {
+    scroll-snap-type: y mandatory;
+  }
+  /* One screen each, and the content stays inside the 2080 frame when the stage is wider. */
+  .pitch--draft .sec {
+    height: var(--sh);
+    padding: 96px max(96px, calc((100% - var(--frame)) / 2 + 96px));
+  }
+}
+
+/* ---------- fixed draft: composition ----------
+   All numbers below are design px on the 2080 x 1170 stage. The frame is the
+   stage minus 96 on every side (1888 x 978). The title sits on the frame's
+   top left corner and the body takes the rest of the frame, so the margins
+   read the same on the four sides and nothing small floats in the middle. */
+@media (min-width: 1024px) {
+  .pitch--draft .sec {
+    justify-content: flex-start;
+    gap: 44px;
+  }
+  .pitch--draft .sec > .sr-only {
+    position: absolute;
+  }
+  .pitch--draft .sec__head {
+    max-width: none;
+    gap: 18px;
+  }
+  .pitch--draft .sec__head h2 {
+    max-width: none !important;
+    white-space: nowrap;
+  }
+  .pitch--draft .sec__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    justify-content: center;
+  }
+  .pitch--draft .sec--split .sec__body {
+    gap: 80px;
+  }
+  .pitch--draft .paras.measure {
+    max-width: none;
+  }
+  .pitch--draft .paras {
+    gap: 22px;
+  }
+  .pitch--draft .paras .t-body {
+    font-size: 26px;
+    line-height: 1.58;
+  }
+
+  /* The menu: a little larger than the scale alone would leave it. */
+  .pitch--draft .nav {
+    gap: 20px;
+    padding: 30px 22px;
+  }
+  .pitch--draft .nav__client {
+    padding: 12px 16px;
+    font-size: 15px;
+  }
+  .pitch--draft .nav__client strong {
+    font-size: 17.5px;
+  }
+  .pitch--draft .nav__draft {
+    font-size: 12.5px;
+    padding: 4px 11px;
+  }
+  .pitch--draft .nav__item {
+    gap: 12px;
+    padding: 9px 14px;
+    font-size: 17px;
+  }
+  .pitch--draft .nav__item--child {
+    padding-left: 38px;
+    font-size: 15.5px;
+  }
+  .pitch--draft .nav__num {
+    font-size: 12.5px;
+    min-width: 20px;
+  }
+  .pitch--draft .nav__foot {
+    flex-wrap: nowrap;
+    gap: 7px;
+    padding-top: 18px;
+  }
+  .pitch--draft .nav__btn {
+    padding: 9px 13px;
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+  .pitch--draft .notes {
+    width: 560px;
+    padding: 22px 24px;
+  }
+  .pitch--draft .notes__head {
+    font-size: 13px;
+  }
+  .pitch--draft .notes p {
+    font-size: 18px;
+  }
+
+  /* Cover: the banner is the whole frame. */
+  .pitch--draft #cover .figure {
+    flex: 1 1 auto;
+    aspect-ratio: auto;
+    max-height: none;
+  }
+
+  /* Outsource Smarter: one paragraph beside the mark, both large. */
+  .pitch--draft #outsource-smarter .paras .t-body {
+    font-size: 32px;
+    line-height: 1.52;
+  }
+  .pitch--draft #outsource-smarter .sec__body,
+  .pitch--draft #purple-value .sec__body,
+  .pitch--draft #purple-value-2 .sec__body,
+  .pitch--draft #what-youll-receive .sec__body {
+    align-items: stretch;
+  }
+  .pitch--draft #outsource-smarter .sec__body {
+    grid-template-columns: minmax(0, 1fr) 830px !important;
+  }
+  .pitch--draft #purple-value .sec__body,
+  .pitch--draft #purple-value-2 .sec__body,
+  .pitch--draft #what-youll-receive .sec__body {
+    grid-template-columns: 830px minmax(0, 1fr) !important;
+  }
+  .pitch--draft #outsource-smarter .figure--square,
+  .pitch--draft #purple-value .figure--square,
+  .pitch--draft #purple-value-2 .figure--square,
+  .pitch--draft #what-youll-receive .figure--square {
+    max-width: none;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .pitch--draft #outsource-smarter .sec__body > div:last-child,
+  .pitch--draft #purple-value .sec__body > div:first-child,
+  .pitch--draft #purple-value-2 .sec__body > div:first-child,
+  .pitch--draft #what-youll-receive .sec__body > div:first-child {
+    align-content: stretch !important;
+  }
+
+  /* About Us and Our Services open a chapter: a large title and a portrait as tall as the frame. */
+  .pitch--draft .sec__aside {
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 80px;
+  }
+  .pitch--draft .sec__aside .t-title {
+    font-size: 150px;
+    letter-spacing: -0.04em;
+    max-width: none !important;
+  }
+  .pitch--draft .sec__aside .sec__head {
+    gap: 30px;
+  }
+  .pitch--draft .sec__aside .rule {
+    width: 150px;
+    height: 5px;
+  }
+  .pitch--draft .sec__aside .sec__body {
+    flex: none;
+    align-self: stretch;
+  }
+  .pitch--draft .sec__aside .figure--portrait {
+    flex: 1 1 auto;
+    width: 782px;
+    aspect-ratio: auto;
+    max-width: none;
+    max-height: none;
+  }
+
+  /* Go with PURPLE */
+  .pitch--draft #go-with-purple .collage {
+    max-height: none;
+  }
+  .pitch--draft #go-with-purple .paras .t-body {
+    font-size: 30px;
+  }
+  .pitch--draft #our-locations .paras .t-body {
+    font-size: 28px;
+  }
+
+  /* Our Locations: the map takes the height the text needs beside it. */
+  .pitch--draft #our-locations .sec__body > div:first-child > div > div {
+    height: 780px !important;
+  }
+
+  /* Our Clients: a wider line of text and logos large enough to read from across a room. */
+  .pitch--draft #our-clients .sec__body {
+    gap: 64px;
+  }
+  .pitch--draft #our-clients .paras .t-body {
+    font-size: 30px;
+    text-align: left;
+  }
+  .pitch--draft #our-clients .marquee {
+    --chip-w: 460px;
+  }
+  .pitch--draft #our-clients .marquee + .marquee {
+    margin-top: 28px;
+  }
+  .pitch--draft #our-clients .marquee__track {
+    gap: 28px;
+  }
+  .pitch--draft #our-clients .logo-chip {
+    padding: 14px 22px;
+    border-radius: 24px;
+  }
+
+  /* Prices: the card fills its half of the frame and the numbers lead the screen. */
+  .pitch--draft .price-cards {
+    justify-items: stretch;
+    gap: 28px;
+  }
+  .pitch--draft .price-cards .card {
+    width: 100%;
+    padding: 52px 60px;
+  }
+  .pitch--draft .price-cards .t-item {
+    font-size: 40px;
+  }
+  .pitch--draft .price-cards .t-micro {
+    font-size: 18px;
+  }
+  .pitch--draft .price-row {
+    gap: 56px;
+    margin-top: 34px;
+  }
+  .pitch--draft .price-row > * + * {
+    padding-left: 56px;
+  }
+  .pitch--draft .price-item .label {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+  .pitch--draft .price-cards .price {
+    gap: 6px;
+  }
+  .pitch--draft .price-cards .price .cur {
+    font-size: 50px;
+  }
+  .pitch--draft .price-cards .price .val {
+    font-size: 150px;
+  }
+  .pitch--draft .price-cards .price .to {
+    margin: 0 22px;
+    font-size: 30px;
+  }
+  .pitch--draft .price-cards > p {
+    font-size: 26px;
+    padding-left: 6px;
+  }
+  .pitch--draft #str-guest-communications .sec__body,
+  .pitch--draft #outsourcing-virtual-assistants .sec__body,
+  .pitch--draft #direct-hire .sec__body {
+    align-items: stretch;
+  }
+  .pitch--draft #str-guest-communications .paras .t-body,
+  .pitch--draft #outsourcing-virtual-assistants .paras .t-body,
+  .pitch--draft #direct-hire .paras .t-body {
+    font-size: 28px;
+  }
+  .pitch--draft #str-guest-communications .sec__body > div:last-child,
+  .pitch--draft #outsourcing-virtual-assistants .sec__body > div:last-child,
+  .pitch--draft #direct-hire .sec__body > div:last-child {
+    align-content: stretch !important;
+  }
+  .pitch--draft #str-guest-communications .price-cards,
+  .pitch--draft #outsourcing-virtual-assistants .price-cards {
+    height: 100%;
+  }
+  /* STR: hourly over monthly, the card as tall as the body. */
+  .pitch--draft #str-guest-communications .price-cards {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .pitch--draft #str-guest-communications .sec__body > div:last-child > div {
+    min-height: 0;
+  }
+  .pitch--draft #str-guest-communications .price-cards .card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 46px 68px;
+  }
+  .pitch--draft #str-guest-communications .price-row {
+    flex: 1 1 auto;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: space-evenly;
+    gap: 0;
+    margin-top: 26px;
+  }
+  .pitch--draft #str-guest-communications .price-row > * + * {
+    padding-left: 0;
+    padding-top: 30px;
+    border-left: 0;
+    border-top: 1px solid var(--line-strong);
+  }
+  .pitch--draft #str-guest-communications .price-cards .price .val {
+    font-size: 164px;
+  }
+  .pitch--draft #str-guest-communications .price-cards .price .cur {
+    font-size: 60px;
+  }
+  /* VA: two levels, each half of the body. */
+  .pitch--draft #outsourcing-virtual-assistants .price-cards {
+    grid-auto-rows: minmax(0, 1fr);
+  }
+  .pitch--draft #outsourcing-virtual-assistants .price-cards .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 68px;
+  }
+  .pitch--draft #outsourcing-virtual-assistants .price-cards .price .val {
+    font-size: 160px;
+  }
+  .pitch--draft #outsourcing-virtual-assistants .price-cards .price .cur {
+    font-size: 54px;
+  }
+  .pitch--draft #outsourcing-virtual-assistants .price-row {
+    margin-top: 24px;
+  }
+
+  /* Numbered cards as rows: the number on the left, the words beside it. */
+  .pitch--draft #direct-hire .numbered,
+  .pitch--draft #purple-value .numbered,
+  .pitch--draft #purple-value-2 .numbered {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .pitch--draft #direct-hire .numbered .card,
+  .pitch--draft #purple-value .numbered .card,
+  .pitch--draft #purple-value-2 .numbered .card,
+  .pitch--draft #how-we-vet .numbered .card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 32px;
+    align-content: center;
+    align-items: center;
+    padding: 34px 40px;
+  }
+  .pitch--draft #direct-hire .numbered .n,
+  .pitch--draft #purple-value .numbered .n,
+  .pitch--draft #purple-value-2 .numbered .n,
+  .pitch--draft #how-we-vet .numbered .n {
+    grid-row: 1 / span 2;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 0;
+    border-radius: 20px;
+    font-size: 30px;
+  }
+  .pitch--draft .numbered .card .t-item {
+    font-size: 32px;
+    align-self: end;
+  }
+  .pitch--draft .numbered .card .t-body {
+    font-size: 25px;
+    line-height: 1.4;
+    align-self: start;
+  }
+  .pitch--draft .numbered + *,
+  .pitch--draft .t-lede + .numbered {
+    margin-top: 0;
+  }
+
+  /* Direct Hire: the amount sits on the right of its row. */
+  .pitch--draft #direct-hire .sec__body > div:last-child > div,
+  .pitch--draft #direct-hire .numbered {
+    height: 100%;
+  }
+  .pitch--draft #direct-hire .numbered {
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .pitch--draft #direct-hire .numbered .card {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 40px;
+    padding: 34px 56px;
+  }
+  .pitch--draft #direct-hire .numbered .n {
+    width: 92px;
+    height: 92px;
+    border-radius: 26px;
+    font-size: 38px;
+  }
+  .pitch--draft #direct-hire .numbered .card .t-item {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 38px;
+    white-space: nowrap;
+  }
+  .pitch--draft #direct-hire .numbered .card .t-body {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 28px;
+    margin-top: 8px !important;
+  }
+  .pitch--draft #direct-hire .numbered .card > .price,
+  .pitch--draft #direct-hire .numbered .card > .t-sub {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    margin-top: 0 !important;
+    text-align: right;
+  }
+  .pitch--draft #direct-hire .numbered .card > .t-sub {
+    max-width: 13ch;
+    font-size: 40px;
+    line-height: 1.12;
+  }
+  .pitch--draft #direct-hire .numbered .price .val {
+    font-size: 128px;
+  }
+  .pitch--draft #direct-hire .numbered .price .cur {
+    font-size: 46px;
+  }
+
+  /* Purple Value: the photo is as wide as its column and the three rows match its height. */
+  .pitch--draft .sec--split .figure--square {
+    max-width: none;
+  }
+  .pitch--draft #purple-value .t-lede,
+  .pitch--draft #purple-value-2 .t-lede,
+  .pitch--draft #what-youll-receive .t-lede,
+  .pitch--draft #how-we-vet .t-lede {
+    max-width: none !important;
+    margin-bottom: 30px !important;
+  }
+  .pitch--draft #purple-value .sec__body > div:last-child,
+  .pitch--draft #purple-value-2 .sec__body > div:last-child,
+  .pitch--draft #what-youll-receive .sec__body > div:last-child {
+    align-content: stretch !important;
+  }
+  .pitch--draft #purple-value .sec__body > div:last-child > div,
+  .pitch--draft #purple-value-2 .sec__body > div:last-child > div,
+  .pitch--draft #what-youll-receive .sec__body > div:last-child > div {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .pitch--draft #purple-value .numbered,
+  .pitch--draft #purple-value-2 .numbered,
+  .pitch--draft #what-youll-receive .numbered {
+    flex: 1 1 auto;
+    grid-auto-rows: minmax(0, 1fr);
+  }
+  .pitch--draft #purple-value .numbered .card,
+  .pitch--draft #purple-value-2 .numbered .card {
+    column-gap: 36px;
+    padding: 30px 48px;
+  }
+  .pitch--draft #purple-value .numbered .n,
+  .pitch--draft #purple-value-2 .numbered .n {
+    width: 84px;
+    height: 84px;
+    border-radius: 24px;
+    font-size: 34px;
+  }
+  .pitch--draft #purple-value .numbered .card .t-item,
+  .pitch--draft #purple-value-2 .numbered .card .t-item {
+    font-size: 38px;
+  }
+  .pitch--draft #purple-value .numbered .card .t-body,
+  .pitch--draft #purple-value-2 .numbered .card .t-body {
+    font-size: 27px;
+    margin-top: 8px !important;
+  }
+
+  /* How we vet: four checks, two by two, filling the frame. */
+  .pitch--draft #how-we-vet .sec__body > div {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .pitch--draft #how-we-vet .numbered {
+    flex: 1 1 auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 28px;
+  }
+  .pitch--draft #how-we-vet .numbered .card {
+    column-gap: 44px;
+    padding: 40px 64px;
+  }
+  .pitch--draft #how-we-vet .numbered .n {
+    width: 112px;
+    height: 112px;
+    border-radius: 30px;
+    font-size: 48px;
+  }
+  .pitch--draft #how-we-vet .numbered .card .t-item {
+    font-size: 46px;
+  }
+  .pitch--draft #how-we-vet .numbered .card .t-body {
+    font-size: 30px;
+    margin-top: 10px !important;
+  }
+
+  /* What you'll receive: four cards, two by two, beside the photo. */
+  .pitch--draft #what-youll-receive .numbered {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 22px;
+  }
+  .pitch--draft #what-youll-receive .numbered .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 34px 44px;
+  }
+  .pitch--draft #what-youll-receive .numbered .n {
+    width: 76px;
+    height: 76px;
+    border-radius: 22px;
+    font-size: 32px;
+    margin-bottom: 22px;
+  }
+  .pitch--draft #what-youll-receive .numbered .card .t-item {
+    font-size: 36px;
+    align-self: auto;
+  }
+  .pitch--draft #what-youll-receive .numbered .card .t-body {
+    font-size: 26px;
+    align-self: auto;
+    margin-top: 8px !important;
+  }
+
+  /* Time to hire: the two phases side by side, steps in rows that line up across both. */
+  .pitch--draft #time-to-hire .sec__body > div {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .pitch--draft #time-to-hire .chip--solid {
+    font-size: 18px;
+    padding: 12px 26px;
+    margin-bottom: 22px !important;
+  }
+  .pitch--draft #time-to-hire .t-lede {
+    margin-bottom: 30px !important;
+  }
+  .pitch--draft #time-to-hire .journey {
+    flex: 1 1 auto;
+    grid-template-columns: minmax(0, 1fr) 640px;
+    align-items: stretch;
+    gap: 28px;
+  }
+  .pitch--draft #time-to-hire .journey__phase {
+    display: flex;
+    flex-direction: column;
+    padding: 40px 44px;
+  }
+  .pitch--draft #time-to-hire .journey__head h3 {
+    font-size: 36px;
+    white-space: nowrap;
+  }
+  .pitch--draft #time-to-hire .journey__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+  .pitch--draft #time-to-hire .journey__steps {
+    flex: 1 1 auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 26px 36px;
+    align-items: center;
+  }
+  .pitch--draft #time-to-hire .journey__phase + .journey__phase .journey__steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pitch--draft #time-to-hire .journey__step {
+    gap: 24px;
+  }
+  .pitch--draft #time-to-hire .journey__step .n {
+    width: 88px;
+    height: 88px;
+    font-size: 38px;
+  }
+  .pitch--draft #time-to-hire .journey__step p {
+    font-size: 31px;
+    font-weight: 500;
+    line-height: 1.28;
+  }
+
+  /* Contact Us: the closing words as wide as their column, the portrait as tall as the body. */
+  .pitch--draft #contact-us .sec__body {
+    grid-template-columns: minmax(0, 1fr) 664px !important;
+    align-items: stretch;
+  }
+  .pitch--draft #contact-us .sec__body > div {
+    align-content: stretch !important;
+  }
+  .pitch--draft #contact-us .card {
+    max-width: none !important;
+    align-content: center;
+    gap: 26px !important;
+    padding: 60px 72px;
+  }
+  .pitch--draft #contact-us .card .t-sub {
+    font-size: 60px;
+    line-height: 1.08;
+  }
+  .pitch--draft #contact-us .cta-question {
+    font-size: 36px;
+  }
+  .pitch--draft #contact-us .card > div {
+    gap: 8px !important;
+    padding-top: 26px !important;
+  }
+  .pitch--draft #contact-us .card .t-item {
+    font-size: 36px;
+  }
+  .pitch--draft #contact-us .card a.t-body {
+    font-size: 28px;
+  }
+  .pitch--draft #contact-us .figure--portrait {
+    height: 100%;
+    aspect-ratio: auto;
+    max-width: none;
+    max-height: none;
   }
 }
