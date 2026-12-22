@@ -31,7 +31,23 @@ export type Block =
   | { kind: "journey"; intro?: string; phases: { title: string; steps: string[] }[] }
   /** One idea in parts, side by side: a short list under each part's title. Only the draft deck uses it so far. */
   | { kind: "groups"; title?: string; groups: { title: string; items: { title: string; detail: string }[] }[] }
+  /** Opening screen: the words on purple beside a photo. Onboarding only. */
+  | { kind: "hero"; kicker: string; title: string; text: string; photo: { src: string; alt: string } }
+  /** Cards side by side, each with a big figure, a short list or a contact. `columns` sets their widths. Onboarding only. */
+  | { kind: "cards"; intro?: string; columns?: string; cards: InfoCard[]; outro?: string }
+  /** Stops on one road, with an arrow from each to the next. Onboarding only. */
+  | { kind: "road"; intro?: string; stops: { mark: string; title: string; tag?: string; detail: string }[] }
   | { kind: "cta"; kicker?: string; lines?: string[]; text?: string };
+
+export interface InfoCard {
+  title?: string;
+  /** File name in public/deck/onboarding-icons, shown beside the title. */
+  icon?: string;
+  figure?: { value: string; unit: string };
+  text?: string;
+  items?: string[];
+  email?: string;
+}
 
 export interface DeckSection {
   id: string;

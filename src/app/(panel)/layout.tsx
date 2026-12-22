@@ -35,7 +35,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
                 {firstName.charAt(0).toUpperCase()}
               </span>
             )}
-            <span className="hidden max-w-40 truncate text-sm font-medium text-ink/75 md:block" title={user.email}>
+            <span className="hidden max-w-28 truncate text-sm font-medium text-ink/75 xl:block" title={user.email}>
               {firstName}
             </span>
             <form

@@ -17,9 +17,11 @@ interface Props {
   /**
    * "draft" is the version under review at /presentar/borrador: larger type, a
    * nav that folds away behind an arrow, and a full screen that also works where
-   * the browser refuses the Fullscreen API. The live pitch leaves this unset.
+   * the browser refuses the Fullscreen API. "onboarding" is the client
+   * onboarding presentation, on the same fixed layout. The live pitch leaves
+   * this unset.
    */
-  variant?: "draft";
+  variant?: "draft" | "onboarding";
 }
 
 /** The draft's fixed canvas, in design px: a 320 menu beside a 2080 x 1170 stage. */
@@ -38,7 +40,8 @@ type FsEl = HTMLElement & { webkitRequestFullscreen?: () => void };
  * notes, B blackout, F fullscreen, Esc exit.
  */
 export function Pitch({ sections, overrides, mapSvg, logos, exitHref = "/", variant }: Props) {
-  const draft = variant === "draft";
+  // Both variants share the fixed layout; only the draft is marked as one.
+  const draft = variant !== undefined;
   const [navOpen, setNavOpen] = useState(true);
   const [present, setPresent] = useState(false);
   const [activeId, setActiveId] = useState(sections[0]?.id ?? "");
@@ -298,8 +301,8 @@ export function Pitch({ sections, overrides, mapSvg, logos, exitHref = "/", vari
         </div>
         <div className="nav__client">
           {client ? <strong>{client}</strong> : <strong>Purple Hiring Solutions</strong>}
-          {client ? "Prepared for you" : "Sales presentation"}
-          {draft ? <span className="nav__draft">Draft for review</span> : null}
+          {client ? "Prepared for you" : variant === "onboarding" ? "Client onboarding" : "Sales presentation"}
+          {variant === "draft" ? <span className="nav__draft">Draft for review</span> : null}
         </div>
         <div className="nav__list">
           {sections.map((section, i) => (
@@ -389,13 +392,13 @@ export function Pitch({ sections, overrides, mapSvg, logos, exitHref = "/", vari
         <aside className="notes">
           <div className="notes__head">
             <span>{active.label}</span>
-            <span style={{ color: "rgba(255,255,255,0.6)", letterSpacing: "0.08em", fontVariantNumeric: "tabular-nums" }}>
+            <span style={{ color: "var(--ink-soft)", letterSpacing: "0.08em", fontVariantNumeric: "tabular-nums" }}>
               {clock(elapsed)}
             </span>
           </div>
           <p>{active.notes ?? "No notes for this section."}</p>
-          <p style={{ marginTop: 12, fontSize: 12.5, color: "rgba(255,255,255,0.55)" }}>
-            Next: {next ? next.label : "End of the pitch"}
+          <p style={{ marginTop: 12, fontSize: 12.5, color: "var(--ink-soft)" }}>
+            Next: {next ? next.label : "End of the presentation"}
           </p>
         </aside>
       ) : null}

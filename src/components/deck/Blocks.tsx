@@ -4,6 +4,7 @@ import Image from "next/image";
 import type { Block } from "@/lib/deck/content";
 import type { Overrides } from "@/lib/deck/types";
 import { strMonthly } from "@/lib/deck/resolve";
+import { Logo } from "@/components/brand/Brand";
 import { LatamMap } from "./LatamMap";
 import { LogoMarquee, type ClientLogo } from "./LogoMarquee";
 import { CountUp, d, useInView } from "./Motion";
@@ -208,9 +209,111 @@ export function BlockView({ block, ctx }: { block: Block; ctx: DeckCtx }) {
       );
     }
 
+    case "hero":
+      return (
+        <div className="hero rv">
+          <div className="hero__text">
+            <Logo variant="white" width={240} />
+            <div>
+              <p className="hero__kicker">{block.kicker}</p>
+              <p className="hero__title">{block.title}</p>
+              <p className="hero__lede">{block.text}</p>
+            </div>
+          </div>
+          <div className="hero__photo">
+            <Image src={block.photo.src} alt={block.photo.alt} fill sizes="(max-width: 1023px) 100vw, 45vw" unoptimized />
+          </div>
+        </div>
+      );
+
+    case "cards":
+      return (
+        <div className="info">
+          {block.intro ? <p className="t-lede rv">{block.intro}</p> : null}
+          <div
+            className="info__row"
+            style={{ "--cols": block.columns ?? `repeat(${block.cards.length}, minmax(0, 1fr))` } as React.CSSProperties}
+          >
+            {block.cards.map((card, i) => (
+              <div key={card.title ?? i} className="card info__card rv" style={d(i * 120)}>
+                {card.icon ? (
+                  <div className="info__head">
+                    <Image src={`/deck/onboarding-icons/${card.icon}.webp`} alt="" width={256} height={256} className="info__icon" unoptimized />
+                    <h3 className="t-item accent">{card.title}</h3>
+                  </div>
+                ) : card.title ? (
+                  <h3 className="t-item accent">{card.title}</h3>
+                ) : null}
+                {card.figure ? (
+                  <p className="info__figure">
+                    <Figure value={card.figure.value} delay={250 + i * 120} />
+                    <span className="t-body">{card.figure.unit}</span>
+                  </p>
+                ) : null}
+                {card.text ? <p className="t-body muted">{card.text}</p> : null}
+                {card.items ? (
+                  <ul className="checks">
+                    {card.items.map((item, n) => (
+                      <li key={item} style={{ "--i": n } as React.CSSProperties}>
+                        <span className="tick">✓</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                {card.email ? (
+                  <a href={`mailto:${card.email}`} className="info__email">
+                    {card.email}
+                  </a>
+                ) : null}
+              </div>
+            ))}
+          </div>
+          {block.outro ? <p className="t-body rv">{block.outro}</p> : null}
+        </div>
+      );
+
+    case "road":
+      return (
+        <div className="info">
+          {block.intro ? <p className="t-lede rv">{block.intro}</p> : null}
+          <ol className="road card rv">
+            {block.stops.map((stop, i) => (
+              <li key={stop.title} className="road__stop" style={{ "--i": i } as React.CSSProperties}>
+                <span className="n">{stop.mark}</span>
+                <div>
+                  <h3 className="t-item accent">{stop.title}</h3>
+                  <p className="t-body">{stop.detail}</p>
+                  {stop.tag ? <span className="chip chip--tint">{stop.tag}</span> : null}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      );
+
     case "cta":
       return <CtaBlock block={block} ctx={ctx} />;
   }
+}
+
+/* ---------- the big figure of an onboarding card, "165" or "$5,000" ---------- */
+
+/** Counts up once it is on screen. The final value, unseen, holds the width so the words beside it stay still. */
+function Figure({ value, delay }: { value: string; delay: number }) {
+  const [ref, inView] = useInView<HTMLSpanElement>(0.3);
+  return (
+    <span ref={ref} className="info__value">
+      <span className="sr-only">{value}</span>
+      <span aria-hidden="true" className="info__hold">
+        {value}
+      </span>
+      <span aria-hidden="true">
+        {value.replace(/[\d,]+$/, "")}
+        <CountUp key={String(inView)} value={Number(value.replace(/\D/g, ""))} run={inView} duration={1100} delay={delay} />
+      </span>
+    </span>
+  );
 }
 
 /* ---------- map ---------- */
@@ -276,13 +379,13 @@ function Money({ value, run, delay = 120 }: { value: number; run: boolean; delay
     <>
       <span className="cur">$</span>
       <span className="val">
-        <CountUp value={value} run={run} delay={delay} />
+        <CountUp key={String(run)} value={value} run={run} delay={delay} />
       </span>
     </>
   );
 }
 
-/** STR guest communications panel: Full Time, 35-40 hours per week, $9 hourly, $1,440 monthly, 6-month minimum. */
+/** STR guest communications panel: Full Time, 35-40 hours per week, $9 hourly, $1,485 monthly (165 hours), 6-month minimum. */
 function StrPrice({ o, run }: { o: Overrides; run: boolean }) {
   const monthly = strMonthly(o);
   return (

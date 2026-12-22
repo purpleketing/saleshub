@@ -6,7 +6,9 @@ import { usePathname } from "next/navigation";
 const ITEMS = [
   // the editor lives under /presentaciones but belongs to a client
   { href: "/clientes", label: "Clients", match: ["/clientes", "/presentaciones"] },
+  { href: "/calculadora", label: "Calculator", match: ["/calculadora"] },
   { href: "/presentar/demo", label: "Base presentation", match: ["/presentar/demo"] },
+  { href: "/presentar/onboarding", label: "Onboarding", match: ["/presentar/onboarding"] },
   // the changes waiting for Alex's review; goes away once the draft is approved
   { href: "/presentar/borrador", label: "Draft presentation", match: ["/presentar/borrador"] },
 ];

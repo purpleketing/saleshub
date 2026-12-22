@@ -4,7 +4,7 @@
 //    version has.
 // 2. Creates a client through the short form and lands on its presentation.
 // 3. Sets the hourly rate to 12, waits for the autosave, checks Firestore, the
-//    minimum, that client's presentation ($12 and $1,920) and the base one ($9).
+//    minimum, that client's presentation ($12 and $1,980) and the base one ($9).
 // 4. The database is shared with the full Sales Hub, so it checks that editing
 //    a client here keeps the fields only the full app shows, and that a rename
 //    follows through to the presentation unless its name was typed by hand.
@@ -70,7 +70,7 @@ const check = (name, ok, detail = '') => {
     await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
     check('/ opens the clients list', new URL(page.url()).pathname === '/clientes', page.url());
     const menu = (await page.locator('nav[aria-label=Main] a').allInnerTexts()).map((t) => t.trim());
-    check('menu is Clients, Base presentation and Draft presentation only', menu.join('|') === 'Clients|Base presentation|Draft presentation', menu.join('|'));
+    check('menu is Clients, Calculator, Base presentation, Onboarding and Draft presentation only', menu.join('|') === 'Clients|Calculator|Base presentation|Onboarding|Draft presentation', menu.join('|'));
     await shot('01-clients-list');
 
     // 2. Create a client
@@ -123,7 +123,7 @@ const check = (name, ok, detail = '') => {
     await page.waitForTimeout(2600);
     const clientText = await page.locator('#str-guest-communications').innerText();
     check('client presentation shows $12 hourly', /\$\s*12\b/.test(clientText.replace(/\n/g, ' ')), clientText.match(/\$\s*\d[\d,]*/g)?.join(' ') || '');
-    check('client presentation shows $1,920 monthly', /1,920/.test(clientText));
+    check('client presentation shows $1,980 monthly', /1,980/.test(clientText));
     const navName = await page.locator('.nav__client strong').innerText();
     check('client name in the presentation nav', navName === name, navName);
     await page.screenshot({ path: path.join(OUT, '05-client-presentation.png') });

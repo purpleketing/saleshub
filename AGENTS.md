@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Purple Sales Presentation (light): project rules
 
-This is the light version of Purple Pitch, made on 2026-09-21 because Tarek's manager wanted something much simpler than the full Sales Hub. It does two things: keep a list of clients, and edit and present each client's sales presentation. The full app lives untouched in `../purple-pitch`; anything about leads, the email sequence, the dashboard, notes or user administration belongs there, not here. Do not add a feature to this version without asking first: its value is what it leaves out.
+This is the light version of Purple Pitch, made on 2026-09-21 because Tarek's manager wanted something much simpler than the full Sales Hub. It keeps a list of clients, and edits and presents each client's sales presentation. In December 2026 Tarek added two small things: a rate calculator and the client onboarding presentation. The full app lives untouched in `../purple-pitch`; anything about leads, the email sequence, the dashboard, notes or user administration belongs there, not here. Do not add a feature to this version without asking first: its value is what it leaves out.
 
 The spec is `../spec-purple-pitch.md`, and the original deck `../Purple Sales Presentation demo.pptx` sits above it: where they disagree, the deck's content wins (Tarek, 2026-09-12). If something is defined in neither, ask before inventing.
 
@@ -41,8 +41,10 @@ Same Firebase project (`purple-pitch-c1d61`), same `clients`, `presentations`, `
 - `/presentaciones/[id]/editar` the editor, which is the client's home: headed by the client's name, with Edit client and Present. `PresentationEditor.tsx` autosaves 800 ms after the last change through the `savePresentation` server action, then reloads the preview iframe, which is the real `/presentar/[id]?embed=1` page scaled down. Its grid is `minmax(0,1fr)` below `lg` as well, or the 1440 px preview pushes the page sideways on a phone.
 - `/presentar/[id]` that client's presentation, `/presentar/demo` the base one with the default prices. Leaving a client's presentation returns to its editor (to the list for viewers).
 - `/presentar/borrador` the draft under review (see "The draft" below). It is the base presentation with the changes Alex asked for, shown beside the base one, which stays as it is until the draft is approved.
+- `/presentar/onboarding` the client onboarding presentation (see "The onboarding presentation" below).
+- `/calculadora` a rate calculator for Alex (asked for by Susana, 2026-12-11): monthly hours, monthly amount and hourly rate, any two give the third. The result is always the field typed longest ago. It saves nothing and reads nothing from Firestore. `node qa/calculator.js qa/<folder>` checks it.
 - Viewers see the list and can present, nothing else: mutations call `requireRole("admin", "sales")`.
-- `src/app/(panel)/layout.tsx` is a single top bar (brand, `TopNav.tsx` with Clients, Base presentation and Draft presentation, the user, Sign out). Three places do not need a side menu. The row scrolls sideways on its own if a phone is too narrow for it.
+- `src/app/(panel)/layout.tsx` is a single top bar (brand, `TopNav.tsx` with Clients, Calculator, Base presentation, Onboarding and Draft presentation, the user, Sign out). Five places do not need a side menu. The row scrolls sideways on its own if a phone is too narrow for it.
 
 ## The presentation is one page, not slides
 
@@ -71,6 +73,16 @@ The draft has a fixed layout from 1024 px up (Tarek, 2026-12-04: "no me gusta qu
 - A section with `review` in `content-draft.ts` shows a dashed "To approve: ..." note beside its title and a dot in the menu. That is how Alex sees what is waiting for her. Remove the `review` line of a section once she approves it; set one on anything new.
 - `node qa/shots.js qa/<folder>` screenshots every section at any window size (`QA_W`, `QA_H`, `QA_NAV=closed`, `QA_ONLY`) and prints, per section, whether it fits and the free space on each side: the four numbers should match. `qa/molde-80` is the page at 80% zoom before the change, `qa/fijo-final` the result at 1920 x 945, `qa/fijo-mac` at 1440 x 790 and `qa/fijo-full` in full screen with the menu folded.
 
+## The onboarding presentation (`/presentar/onboarding`)
+
+Added on 2026-12-22 for the call with a client who has already signed. One version for every client, with no per-client values and nothing in Firestore.
+
+- `src/lib/deck/content-onboarding.ts` is the content, adapted from the Client Onboarding Guide of June 2026 (`generador-emails-purple/Clients guide/doc_content.txt` in the Purple Hiring folder). The guide is for reading, so the screens carry its facts in short lines and the presenter notes carry the detail. Policies come from the guide: never change one here on your own. Your Purple Team closes the call; Buyout Policy comes after it as a just-in-case screen (Tarek, 2026-12-22), so keep it last.
+- `<Pitch variant="onboarding">` uses the draft's fixed layout and its rules, without the draft mark. Its blocks are `hero`, `cards` and `road`; its section ids start with `ob-` and its styles are under "ONBOARDING" in `globals.css`. Its photos (`public/deck/onboarding-*.webp`) and the nine card icons (`public/deck/onboarding-icons`, a card's `icon`) are its own, so the sales presentation never changes with them; the icons are cut from a sheet by `Designs/onboarding-emojis-2026-12-22/recortar.py` in the Purple Hiring folder. Its figures count up with `CountUp`, lists come in line by line and the road draws itself; all of it stops under reduced motion.
+- `node qa/onboarding.js qa/<folder>` checks that nothing leaves its card at four window sizes and on a phone, that the policies are on screen, and the notes, keys and menu. For desktop screenshots, `qa/shots.js` with `QA_PATH=/presentar/onboarding` (in Git Bash also set `MSYS_NO_PATHCONV=1`).
+
+A full-time month is 165 hours everywhere (`HOURS_PER_MONTH`; Tarek, 2026-12-22, it was 160): the automatic monthly price, the onboarding presentation and the client guide agree.
+
 ## Auth and data
 
 - Firestore, accessed only from the server with Firebase Admin 13.x (14 is not allowed: `@auth/firebase-adapter` 2.11 peers on ^12 or ^13). `src/lib/data/collections.ts` is the schema.
@@ -83,7 +95,7 @@ The draft has a fixed layout from 1024 px up (Tarek, 2026-12-04: "no me gusta qu
 
 - `npm run dev`, then http://localhost:3000. Google sign-in only works on port 3000, the one redirect URI registered for localhost, so the full app and this one cannot both be signed into from a browser at once. Stop one to run the other.
 - The QA scripts do not need Google: they create a throwaway Firestore session for the first seed admin. They take `QA_BASE_URL`, so they can test this app on another port while the full one holds 3000.
-  - `node qa/clients.js qa/<folder>` the whole app in 27 checks: front door and menu, the three-field form, the editor, the $12 and $1,920 on the client's presentation with $9 still on the base one, the full app's fields surviving an edit, the rename rule, the removed routes answering 404, search and archive. It deletes the client it created, because the database is shared.
+  - `node qa/clients.js qa/<folder>` the whole app in 27 checks: front door and menu, the three-field form, the editor, the $12 and $1,980 on the client's presentation with $9 still on the base one, the full app's fields surviving an edit, the rename rule, the removed routes answering 404, search and archive. It deletes the client it created, because the database is shared.
   - `node qa/panel.js qa/<folder>` screenshots list, form and editor at 1440 and 400 px and reports any sideways scroll.
   - `node qa/pitch.js qa/<folder>` screenshots every section of the base presentation.
   - `node qa/phase2.js` the signed-out checks (proxy, public pages, Google handoff).

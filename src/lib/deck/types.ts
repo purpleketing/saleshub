@@ -13,7 +13,7 @@ export interface Overrides {
   pricing: {
     str: {
       hourly: number;
-      /** null means automatic: hourly x 160 */
+      /** null means automatic: hourly x 165 */
       monthlyFullTime: number | null;
       hoursPerWeek: string;
       partTimeEnabled: boolean;
@@ -31,7 +31,8 @@ export interface Overrides {
 
 /** Business rule: Purple never quotes below 9 USD per hour. */
 export const MIN_HOURLY_USD = 9;
-export const HOURS_PER_MONTH = 160;
+/** Full-time capacity per month (Tarek, 2026-12-22; it was 160). The onboarding presentation and the client guide say the same. */
+export const HOURS_PER_MONTH = 165;
 
 /** Default per-client values, taken from the current deck. */
 export const defaultOverrides: Overrides = {

@@ -822,9 +822,10 @@ body {
     left: 12px;
     width: calc(100% - 24px);
   }
+  /* !important: a section's own column widths come as an inline style. */
   .sec--split .sec__body,
   .sec__aside {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 }
 
@@ -900,6 +901,13 @@ body {
   }
 }
 @media (max-width: 1023px) {
+  /* The menu is a bar on top here, so it must not keep a column of its own. */
+  .pitch--draft {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pitch--draft .notes {
+    left: 12px;
+  }
   .nav-toggle {
     display: none;
   }
@@ -1823,5 +1831,439 @@ body {
     aspect-ratio: auto;
     max-width: none;
     max-height: none;
+  }
+}
+
+/* ==================================================================
+   ONBOARDING (/presentar/onboarding)
+   Same fixed canvas and rules as the draft: 96 of margin, one screen per
+   section, one body size. Its section ids start with "ob-".
+   ================================================================== */
+.hero {
+  display: grid;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--purple);
+  color: var(--paper);
+}
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 36px 28px;
+}
+.hero__kicker {
+  font-size: clamp(16px, 4vw, 20px);
+  font-weight: 500;
+  color: var(--purple-t1);
+}
+.hero__title {
+  margin-top: 10px !important;
+  font-size: clamp(42px, 11vw, 72px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.hero__lede {
+  margin-top: 20px !important;
+  font-size: clamp(18px, 4.4vw, 22px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+.hero__photo {
+  position: relative;
+  min-height: 320px;
+}
+.hero__photo > img {
+  object-fit: cover;
+}
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.info__row {
+  display: grid;
+  gap: 20px;
+}
+.info__card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.info__figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 6px 18px;
+}
+.info__value {
+  position: relative;
+  display: inline-grid;
+  font-size: 76px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  color: var(--purple);
+}
+.info__email {
+  margin-top: auto;
+  font-weight: 800;
+  color: var(--purple);
+  overflow-wrap: anywhere;
+}
+.pitch .road {
+  display: grid;
+  gap: 28px;
+  padding: 28px;
+}
+.road__stop {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px;
+}
+.road__stop .n {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--purple);
+  color: var(--paper);
+  font-size: 22px;
+  font-weight: 800;
+}
+.road__stop .t-body {
+  margin-top: 6px;
+}
+.road__stop .chip {
+  margin-top: 12px;
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    flex: 1 1 auto;
+    grid-template-columns: minmax(0, 1fr) 840px;
+    border-radius: 40px;
+  }
+  .hero__text {
+    padding: 84px 88px;
+  }
+  .hero__kicker {
+    font-size: 36px;
+  }
+  .hero__title {
+    margin-top: 20px !important;
+    font-size: 140px;
+    line-height: 0.96;
+  }
+  .hero__lede {
+    max-width: 780px;
+    margin-top: 40px !important;
+    font-size: 40px;
+    line-height: 1.32;
+  }
+
+  /* Blocks take the whole body, stacked or in a column. */
+  .info {
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 32px;
+  }
+  .info__row {
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-template-columns: var(--cols);
+    gap: 28px;
+  }
+  .info__card {
+    justify-content: flex-start;
+    gap: 30px;
+    padding: 52px 56px;
+  }
+  .pitch--draft .info .t-item {
+    font-size: 40px;
+  }
+  .pitch--draft .info .t-body {
+    font-size: var(--body);
+    line-height: 1.35;
+  }
+  .pitch--draft .info .checks {
+    flex: 1 1 auto;
+    justify-content: space-evenly;
+    gap: 18px;
+  }
+  .pitch--draft .info .checks li {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+    font-size: var(--body);
+    line-height: 1.3;
+  }
+  .pitch--draft .info .tick {
+    width: 52px;
+    height: 52px;
+    font-size: 24px;
+  }
+  .hero__lede,
+  .pitch--draft .info .t-lede,
+  .pitch--draft .info .t-body,
+  .pitch--draft .info .checks li > span:last-child,
+  .pitch--draft #ob-success .t-lede,
+  .pitch--draft #ob-success .t-body {
+    text-wrap: balance;
+  }
+  .info__figure {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 32px;
+  }
+  .info__value {
+    font-size: 200px;
+    line-height: 0.86;
+  }
+  .info__email {
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  /* Split sections: a photo as tall as the body beside the content. */
+  .pitch--draft [id^="ob-"].sec--split .sec__body {
+    align-items: stretch;
+    grid-template-columns: 560px minmax(0, 1fr);
+  }
+  .pitch--draft #ob-meetings .sec__body,
+  .pitch--draft #ob-next-steps .sec__body {
+    grid-template-columns: minmax(0, 1fr) 560px;
+  }
+  .pitch--draft [id^="ob-"].sec--split .sec__body > div {
+    align-content: stretch !important;
+  }
+  .pitch--draft [id^="ob-"].sec--split .figure--square {
+    height: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+  }
+
+  /* Set your VA up: three rows, the number on the left. */
+  .pitch--draft #ob-success .sec__body > div:last-child > div {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .pitch--draft #ob-success .t-lede {
+    max-width: none !important;
+    margin-bottom: 30px !important;
+  }
+  .pitch--draft #ob-success .numbered {
+    flex: 1 1 auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .pitch--draft #ob-success .numbered .card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 40px;
+    align-content: center;
+    padding: 28px 52px;
+  }
+  .pitch--draft #ob-success .numbered .n {
+    grid-row: 1 / span 2;
+    align-self: center;
+    width: 92px;
+    height: 92px;
+    margin-bottom: 0;
+    border-radius: 26px;
+    font-size: 38px;
+  }
+
+  /* Check-ins: one road, an arrow from each stop to the next. */
+  .pitch--draft .road {
+    --stop: 150px;
+    --col: 48px;
+    flex: 1 1 auto;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 0 var(--col);
+    padding: 56px 64px;
+  }
+  .road__stop {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+  }
+  .road__stop .n {
+    width: var(--stop);
+    height: var(--stop);
+    font-size: 58px;
+  }
+  .pitch--draft .road .t-body {
+    margin-top: 16px;
+  }
+  .pitch--draft .road .chip {
+    margin-top: 28px;
+    padding: 12px 24px;
+    font-size: 18px;
+  }
+  .road__stop:not(:last-child)::before,
+  .road__stop:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+  .road__stop:not(:last-child)::before {
+    left: calc(var(--stop) + 22px);
+    right: calc(-1 * var(--col) + 26px);
+    top: calc(var(--stop) / 2 - 3px);
+    height: 6px;
+    border-radius: 999px;
+    background: var(--purple-t1);
+  }
+  .road__stop:not(:last-child)::after {
+    right: calc(-1 * var(--col) + 22px);
+    top: calc(var(--stop) / 2 - 15px);
+    width: 30px;
+    height: 30px;
+    border-top: 6px solid var(--purple);
+    border-right: 6px solid var(--purple);
+    border-radius: 3px;
+    transform: rotate(45deg) scale(0.82);
+  }
+
+  /* Buyout: two figures lead the screen. */
+  .pitch--draft #ob-buyout .info__card {
+    justify-content: center;
+    gap: 40px;
+    padding: 52px 72px;
+  }
+  .pitch--draft #ob-buyout .info__figure {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .pitch--draft #ob-buyout .info__value {
+    font-size: 230px;
+  }
+}
+
+/* ---------- onboarding: soft motion ----------
+   A card comes in with .rv; then what it holds follows, one piece at a time.
+   --d is the card's own delay, --i the place of the piece in its list. */
+/* The moving number floats over the hidden final one: some numbers on the way are wider. */
+.info__value > span:last-child {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+}
+.info__hold {
+  visibility: hidden;
+}
+.info__card .checks li,
+.road__stop > div {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 600ms ease, transform 600ms cubic-bezier(0.16, 0.84, 0.28, 1);
+}
+.info__card .checks li {
+  transition-delay: calc(var(--d, 0ms) + 280ms + var(--i) * 130ms);
+}
+.info__card .tick {
+  transform: scale(0.5);
+  transition: transform 520ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  transition-delay: calc(var(--d, 0ms) + 340ms + var(--i) * 130ms);
+}
+.road__stop > div {
+  transition-delay: calc(420ms + var(--i) * 420ms);
+}
+.road__stop .n {
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 400ms ease, transform 560ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  transition-delay: calc(260ms + var(--i) * 420ms);
+}
+.road__stop::before {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 460ms ease-in-out;
+  transition-delay: calc(480ms + var(--i) * 420ms);
+}
+.road__stop::after {
+  opacity: 0;
+  transition: opacity 260ms ease;
+  transition-delay: calc(820ms + var(--i) * 420ms);
+}
+.is-in .checks li,
+.is-in .tick,
+.is-in .road__stop > div,
+.is-in .road__stop .n,
+.is-in .road__stop::before {
+  opacity: 1;
+  transform: none;
+}
+.is-in .road__stop::after {
+  opacity: 1;
+}
+.hero__photo {
+  overflow: hidden;
+}
+.hero__photo > img {
+  transform: scale(1.07);
+  transition: transform 2400ms cubic-bezier(0.16, 0.84, 0.28, 1);
+}
+.is-in .hero__photo > img {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .info__card .checks li,
+  .info__card .tick,
+  .road__stop > div,
+  .road__stop .n,
+  .road__stop::before,
+  .road__stop::after,
+  .hero__photo > img {
+    transition: none;
+  }
+}
+
+/* ---------- onboarding: the drawn icon beside a card title ---------- */
+.info__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.info__icon {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  margin-left: -4px;
+  transform: scale(0.6);
+  opacity: 0;
+  transition: opacity 420ms ease, transform 620ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  transition-delay: calc(var(--d, 0ms) + 160ms);
+}
+.info__card.is-in .info__icon {
+  transform: none;
+  opacity: 1;
+}
+@media (min-width: 1024px) {
+  .info__head {
+    gap: 24px;
+  }
+  .info__icon {
+    width: 120px;
+    height: 120px;
+    margin: -12px 0 6px -8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .info__icon {
+    transform: none;
+    opacity: 1;
+    transition: none;
   }
 }
